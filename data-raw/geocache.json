@@ -1,0 +1,1809 @@
+{
+ "Gabtoli": {
+  "lat": 23.783422,
+  "lon": 90.343811,
+  "osm": "node/12484175479",
+  "label": "Gabtoli Bus Stand, Bus stop, Mirpur Road",
+  "kind": "highway/bus_stop"
+ },
+ "Technical": {
+  "lat": 23.781492,
+  "lon": 90.352152,
+  "osm": "node/3556717551",
+  "label": "Technical Bus Stop, Mirpur Road, Nonderbag",
+  "kind": "highway/bus_stop"
+ },
+ "Ansar Camp": {
+  "lat": 23.791126,
+  "lon": 90.353592,
+  "osm": "node/13258093512",
+  "label": "Ansar Camp, Bus stop, Darus Salam Road",
+  "kind": "highway/bus_stop"
+ },
+ "Mirpur 1": {
+  "lat": 23.798175,
+  "lon": 90.353404,
+  "osm": "node/3556661404",
+  "label": "Mirpur 1 Bus Stop, Darus Salam Road, Staff Quarrter",
+  "kind": "highway/bus_stop"
+ },
+ "Sony Cinema Hall": {
+  "lat": 23.800487,
+  "lon": 90.355393,
+  "osm": "node/4937463523",
+  "label": "Sony Cinema Hall, Zoo Road, Kolwala Para",
+  "kind": "amenity/cinema"
+ },
+ "Mirpur 2": {
+  "lat": 23.805394,
+  "lon": 90.363134,
+  "osm": "node/11985284809",
+  "label": "Mirpur 2 Bus Stop, 2/3, Mirpur Road",
+  "kind": "highway/bus_stop"
+ },
+ "Mirpur 10": {
+  "lat": 23.80634,
+  "lon": 90.368673,
+  "osm": "node/13264877440",
+  "label": "Mirpur 10 Circle, Bus stop, Folpotti Road",
+  "kind": "highway/bus_stop"
+ },
+ "Mirpur 11": {
+  "lat": 23.819061,
+  "lon": 90.365232,
+  "osm": "node/4380106699",
+  "label": "Hall Purobi, Begum Rokeya Sharani, Mirpur 7",
+  "kind": "highway/bus_stop"
+ },
+ "Purobi": {
+  "lat": 23.819061,
+  "lon": 90.365232,
+  "osm": "node/4380106699",
+  "label": "Hall Purobi, Begum Rokeya Sharani, Mirpur 7",
+  "kind": "highway/bus_stop"
+ },
+ "Kalshi": {
+  "lat": 23.821824,
+  "lon": 90.37736,
+  "osm": "node/9037252044",
+  "label": "Kalshi, Mirpur, Dhaka",
+  "kind": "place/quarter"
+ },
+ "ECB Square": {
+  "lat": 23.822577,
+  "lon": 90.393433,
+  "osm": "way/534740164",
+  "label": "ECB Chattar, Namapara, Manikdi",
+  "kind": "highway/primary",
+  "alias": "ECB Chattar"
+ },
+ "MES": {
+  "lat": 23.816155,
+  "lon": 90.404949,
+  "osm": "node/3498636966",
+  "label": "MES Bus Stop, New Airport Road, Zia Colony",
+  "kind": "highway/bus_stop"
+ },
+ "Shewra": {
+  "lat": 23.819044,
+  "lon": 90.415515,
+  "osm": "node/12078093554",
+  "label": "Shewra Bus stop, New Airport Road, Nikunja 1",
+  "kind": "highway/bus_stop"
+ },
+ "Kuril Bishwa Road": {
+  "lat": 23.821359,
+  "lon": 90.418867,
+  "osm": "node/3498521660",
+  "label": "Kuril Bishwa Road Bus Stop, New Airport Road, Nikunja 1",
+  "kind": "highway/bus_stop"
+ },
+ "Jamuna Future Park": {
+  "lat": 23.813498,
+  "lon": 90.424089,
+  "osm": "way/586535435",
+  "label": "Jamuna Future Park, KA-244, Kuril",
+  "kind": "shop/mall"
+ },
+ "Bashundhara": {
+  "lat": 23.824023,
+  "lon": 90.469974,
+  "osm": "way/1310798590",
+  "label": "Bashundhara Kings Arena, N Block Road No 19B, Nur Para",
+  "kind": "leisure/stadium"
+ },
+ "Nadda": {
+  "lat": 23.811897,
+  "lon": 90.421179,
+  "osm": "node/3443268627",
+  "label": "Basundhara Bus Stop, Pragati Sarani, Nadda",
+  "kind": "highway/bus_stop"
+ },
+ "Notun Bazar": {
+  "lat": 23.797445,
+  "lon": 90.423511,
+  "osm": "node/7292502570",
+  "label": "Notun Bazar Bus Stop, Bir Uttam Rafiqul Islam Avenue, Gulshan 2",
+  "kind": "highway/bus_stop"
+ },
+ "Bashtola": {
+  "lat": 23.794385,
+  "lon": 90.424076,
+  "osm": "node/2994114617",
+  "label": "Bashtola Bus Stand, Bir Uttam Rafiqul Islam Avenue, Gupipara",
+  "kind": "highway/bus_stop"
+ },
+ "Shahjadpur": {
+  "lat": 23.792089,
+  "lon": 90.424501,
+  "osm": "node/5449694922",
+  "label": "Shahjadpur Bus Stop, Bir Uttam Rafiqul Islam Avenue, Gupipara",
+  "kind": "highway/bus_stop"
+ },
+ "Uttar Badda": {
+  "lat": 23.785704,
+  "lon": 90.425611,
+  "osm": "node/3176485406",
+  "label": "Uttar Badda Bus Stop, Bir Uttam Rafiqul Islam Avenue, Gupipara",
+  "kind": "highway/bus_stop"
+ },
+ "Badda": {
+  "lat": 23.770382,
+  "lon": 90.422875,
+  "osm": "node/5738418240",
+  "label": "Merul Badda Bus Stop - Hatirjheel Circular Bus, Hatirjheel Link Road, Merul Badda",
+  "kind": "highway/bus_stop"
+ },
+ "Madhya Badda": {
+  "lat": 23.780796,
+  "lon": 90.426266,
+  "osm": "node/5162877236",
+  "label": "Middle Badda, Gulshan, Dhaka",
+  "kind": "place/quarter",
+  "alias": "Middle Badda"
+ },
+ "Merul Badda": {
+  "lat": 23.770382,
+  "lon": 90.422875,
+  "osm": "node/5738418240",
+  "label": "Merul Badda Bus Stop - Hatirjheel Circular Bus, Hatirjheel Link Road, Merul Badda",
+  "kind": "highway/bus_stop"
+ },
+ "Rampura Bridge": {
+  "lat": 23.767917,
+  "lon": 90.42317,
+  "osm": "node/3500679440",
+  "label": "Rampura Bus Stop, Banasree-Hatirjheel U Loop, Daspara",
+  "kind": "highway/bus_stop"
+ },
+ "Banasree": {
+  "lat": 23.767896,
+  "lon": 90.422987,
+  "osm": "node/3500682131",
+  "label": "Rampura Bus Stop, Banasree-Hatirjheel U Loop, Daspara",
+  "kind": "highway/bus_stop"
+ },
+ "Demra Staff Quarter": {
+  "lat": 23.720005,
+  "lon": 90.490345,
+  "osm": "node/5217683632",
+  "label": "Staff Quarter Bus Stop, R112, Sheikher Jayga",
+  "kind": "amenity/bus_station"
+ },
+ "Shia Masjid": {
+  "lat": 23.762097,
+  "lon": 90.359113,
+  "osm": "way/438545522",
+  "label": "Shia Jame Masjid, Bashbari, Lalmatia",
+  "kind": "landuse/religious"
+ },
+ "Adabor": {
+  "lat": 23.773753,
+  "lon": 90.361738,
+  "osm": "node/3010862225",
+  "label": "Adabor Bus Stop, Golden Street, Dhaka Housing",
+  "kind": "highway/bus_stop"
+ },
+ "Shyamoli": {
+  "lat": 23.774972,
+  "lon": 90.365315,
+  "osm": "node/3009403757",
+  "label": "Shyamoli Bus Stop, Mirpur Road, Bijli Moholla",
+  "kind": "highway/bus_stop"
+ },
+ "Shewrapara": {
+  "lat": 23.790491,
+  "lon": 90.375552,
+  "osm": "node/3941231699",
+  "label": "Shewrapara, Begum Rokeya Sharani, Taltola",
+  "kind": "highway/bus_stop"
+ },
+ "Khilkhet": {
+  "lat": 23.82936,
+  "lon": 90.419745,
+  "osm": "node/3556399554",
+  "label": "Khilkhet Bus Stop, New Airport Road, Nikunja 1",
+  "kind": "highway/bus_stop"
+ },
+ "Airport": {
+  "lat": 23.78786,
+  "lon": 90.400098,
+  "osm": "node/12073083676",
+  "label": "Chairman Bari Bus Stop, New Airport Road, Chairman Bari",
+  "kind": "highway/bus_stop"
+ },
+ "Jashimuddin": {
+  "lat": 23.859262,
+  "lon": 90.401561,
+  "osm": "node/12082598792",
+  "label": "Jashimuddin Bus stop, Road 4, Sector 2",
+  "kind": "highway/bus_stop"
+ },
+ "Rajlakshmi": {
+  "lat": 23.864328,
+  "lon": 90.399944,
+  "osm": "node/4737734028",
+  "label": "Rajlakshmi Bus Stopage, Uttara, Dhaka - Mymensigh Highway",
+  "kind": "highway/bus_stop"
+ },
+ "Azampur": {
+  "lat": 23.867821,
+  "lon": 90.400046,
+  "osm": "node/7804126685",
+  "label": "Azampur, Rabindra Sarani, Sector 7",
+  "kind": "highway/bus_stop"
+ },
+ "House Building": {
+  "lat": 23.871878,
+  "lon": 90.400331,
+  "osm": "node/12086914570",
+  "label": "House Building Bus stop, Dhaka-Mymensigh Highway, Sector 9",
+  "kind": "highway/bus_stop"
+ },
+ "Abdullahpur": {
+  "lat": 23.877683,
+  "lon": 90.401358,
+  "osm": "node/5146833074",
+  "label": "Abdullahpur Bus Stopage, Uttara, Dhaka-Mymensingh Highway",
+  "kind": "highway/bus_stop"
+ },
+ "Savar": {
+  "lat": 23.847249,
+  "lon": 90.257299,
+  "osm": "node/12169756221",
+  "label": "Savar Bazar Bus Stop, Dhaka - Aricha Highway, Dogormora",
+  "kind": "highway/bus_stop"
+ },
+ "Hemayetpur": {
+  "lat": 23.793139,
+  "lon": 90.271554,
+  "osm": "node/12169756198",
+  "label": "Hemayetpur bus stop, Dhaka - Aricha Highway, Hemayetpur",
+  "kind": "highway/bus_stop"
+ },
+ "Amin Bazar": {
+  "lat": 23.785039,
+  "lon": 90.331439,
+  "osm": "node/5238788504",
+  "label": "Amin Bazar Truck Stand, Dhaka - Aricha Highway, Aminbazar",
+  "kind": "highway/bus_stop"
+ },
+ "Kallyanpur": {
+  "lat": 23.777758,
+  "lon": 90.361037,
+  "osm": "node/6632582785",
+  "label": "Manik express AC to Bogra, Mirpur Road, Dhaka Housing",
+  "kind": "highway/bus_stop"
+ },
+ "Shishu Mela": {
+  "lat": 23.772999,
+  "lon": 90.367486,
+  "osm": "node/12514058864",
+  "label": "Shishu Mela Bus Stop, Bus station, Mirpur Road",
+  "kind": "highway/bus_stop"
+ },
+ "Agargaon": {
+  "lat": 23.787038,
+  "lon": 90.390651,
+  "osm": "node/5879981786",
+  "label": "Workshop Bus Stop, Road 19-C, Mohakhali DOHS",
+  "kind": "highway/bus_stop"
+ },
+ "Zia Uddyan": {
+  "lat": 23.736681,
+  "lon": 90.397963,
+  "osm": "way/31664637",
+  "label": "Shahid Zia Shishu Park, Shahbag, Dhaka",
+  "kind": "leisure/park",
+  "alias": "Zia Udyan"
+ },
+ "Bijoy Sarani": {
+  "lat": 23.766394,
+  "lon": 90.383097,
+  "osm": "node/10294553601",
+  "label": "Bijoy Sarawni, Begum Rokeya Sharani, Taltola",
+  "kind": "railway/station"
+ },
+ "Jahangir Gate": {
+  "lat": 23.775774,
+  "lon": 90.390038,
+  "osm": "node/12009447845",
+  "label": "Jahangir Gate Bus stop, Bir Uttam Ziaur Rahman Road, Arjotpara",
+  "kind": "highway/bus_stop"
+ },
+ "Mohakhali": {
+  "lat": 23.778621,
+  "lon": 90.398129,
+  "osm": "node/12009475269",
+  "label": "Mohakhali Rail Gate Bus stop, Mohakhali Flyover, Chairman Bari",
+  "kind": "highway/bus_stop"
+ },
+ "Wireless": {
+  "lat": 23.74872,
+  "lon": 90.408111,
+  "osm": "node/12039832109",
+  "label": "Moghbazaar Wireless Gate Bus stop, Outer Circular Road, Wireless",
+  "kind": "highway/bus_stop"
+ },
+ "Golshan 1": {
+  "lat": 23.779983,
+  "lon": 90.415356,
+  "osm": "way/1581214221",
+  "label": "Gulshan 1, Gulshan, Dhaka",
+  "kind": "place/suburb",
+  "alias": "Gulshan 1"
+ },
+ "Badda Link Road": {
+  "lat": 23.78062,
+  "lon": 90.424752,
+  "osm": "node/3500462886",
+  "label": "Link Road Bus Station, Gulshan Badda Link Road, Middle Badda",
+  "kind": "highway/bus_stop"
+ },
+ "Fulbaria": {
+  "lat": 23.812659,
+  "lon": 90.257431,
+  "osm": "node/12169756210",
+  "label": "Fulbaria, Dhaka - Aricha Highway, Bank Town",
+  "kind": "highway/bus_stop"
+ },
+ "Golap Shah Mazar": {
+  "lat": 23.724985,
+  "lon": 90.410844,
+  "osm": "node/4907162660",
+  "label": "Golap Shah Mazar Mor, Fulbaria Road, Kaptan Bazar",
+  "kind": "junction/yes"
+ },
+ "GPO": {
+  "lat": 23.728908,
+  "lon": 90.41162,
+  "osm": "way/475175865",
+  "label": "GPO Road, Bijoynagar, Paltan",
+  "kind": "highway/unclassified"
+ },
+ "Paltan": {
+  "lat": 23.730305,
+  "lon": 90.409813,
+  "osm": "node/12002685205",
+  "label": "Paltan Bus stop, Topkhana Road, Bijoynagar",
+  "kind": "highway/bus_stop"
+ },
+ "Press Club": {
+  "lat": 23.730136,
+  "lon": 90.407346,
+  "osm": "node/12002689142",
+  "label": "Press Club Bus stop, Topkhana Road, Bijoynagar",
+  "kind": "highway/bus_stop"
+ },
+ "High Court": {
+  "lat": 23.731685,
+  "lon": 90.404886,
+  "osm": "node/12002690741",
+  "label": "High Court Bus stop, Maulana Bhasani Road, Fulbaria",
+  "kind": "highway/bus_stop"
+ },
+ "Matsya Bhaban": {
+  "lat": 23.733934,
+  "lon": 90.404181,
+  "osm": "way/376290169",
+  "label": "Matshya Bhaban, Bhasani road, Kakrail",
+  "kind": "building/yes",
+  "alias": "Matshya Bhaban"
+ },
+ "Shahbag": {
+  "lat": 23.738306,
+  "lon": 90.395411,
+  "osm": "node/11824665417",
+  "label": "Shahbag P.G. Hospital Bus stop, Shahbagh Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Bangla Motor": {
+  "lat": 23.745963,
+  "lon": 90.394613,
+  "osm": "node/3501236945",
+  "label": "Bangla Motor Bus Stop, Bangla Motor Foot Over Bridge, Bangla Motor",
+  "kind": "highway/bus_stop"
+ },
+ "Kawran Bazar": {
+  "lat": 23.757219,
+  "lon": 90.390238,
+  "osm": "node/2320379589",
+  "label": "Farmgate Bus Stop, Kazi Nazrul Islam Avenue, Farmgate",
+  "kind": "highway/bus_stop"
+ },
+ "Farmgate": {
+  "lat": 23.757309,
+  "lon": 90.390068,
+  "osm": "node/12009452976",
+  "label": "Farmgate Bus Stop, Green Road, Farmgate",
+  "kind": "highway/bus_stop"
+ },
+ "Chairman Bari": {
+  "lat": 23.78786,
+  "lon": 90.400098,
+  "osm": "node/12073083676",
+  "label": "Chairman Bari Bus Stop, New Airport Road, Chairman Bari",
+  "kind": "highway/bus_stop"
+ },
+ "Sainik Club": {
+  "lat": 23.79123,
+  "lon": 90.399527,
+  "osm": "way/502842211",
+  "label": "Sainik Club Army Cinema Hall, Road 1, Chairman Bari",
+  "kind": "amenity/cinema"
+ },
+ "Banani": {
+  "lat": 23.795257,
+  "lon": 90.401324,
+  "osm": "node/12073098779",
+  "label": "Banani Bus stop, New Airport Road, Korail",
+  "kind": "highway/bus_stop"
+ },
+ "Kakali": {
+  "lat": 23.820295,
+  "lon": 90.368293,
+  "osm": "node/4322832774",
+  "label": "Kakoli Medical corner(কাকলি মেডিকেল কর্নার), ২, 12",
+  "kind": "amenity/pharmacy"
+ },
+ "Staff Road": {
+  "lat": 23.811434,
+  "lon": 90.404164,
+  "osm": "node/12078090390",
+  "label": "Staff Road Railgate, Staff Road Bus Station, Dhaka Elevated Expressway",
+  "kind": "highway/bus_stop"
+ },
+ "Kurmitola": {
+  "lat": 23.817526,
+  "lon": 90.404938,
+  "osm": "node/6858228053",
+  "label": "Zia Colony Bus Stop, Zia Colony Road, Zia Colony",
+  "kind": "highway/bus_stop"
+ },
+ "Sadarghat": {
+  "lat": 23.705892,
+  "lon": 90.409286,
+  "osm": "node/13001984428",
+  "label": "BIWTA Dhaka River Port, Sadarghat, Bangla Bazar",
+  "kind": "natural/beach"
+ },
+ "Ray Saheb Bazar": {
+  "lat": 23.713931,
+  "lon": 90.411353,
+  "osm": "way/234139786",
+  "label": "Ray Saheb Bazar Boro Masjid, English Road, Zindabahar",
+  "kind": "amenity/place_of_worship"
+ },
+ "Naya Bazar": {
+  "lat": 23.714612,
+  "lon": 90.408536,
+  "osm": "node/11765688975",
+  "label": "Naya Bazar Bus Stop, Nawab Eusuf Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Kakrail": {
+  "lat": 23.737647,
+  "lon": 90.408311,
+  "osm": "node/12028981747",
+  "label": "Kakrail Bus stop, Anjuman Mufidul Islam Road, Chamelibag",
+  "kind": "highway/bus_stop"
+ },
+ "Shantinagar": {
+  "lat": 23.741566,
+  "lon": 90.412061,
+  "osm": "node/9174281592",
+  "label": "Shantinagar, Shantinagar Road, Chamelibag",
+  "kind": "highway/bus_stop"
+ },
+ "Malibagh": {
+  "lat": 23.749697,
+  "lon": 90.412635,
+  "osm": "node/12045952220",
+  "label": "Malibagh Railgate South Bus Stop, Dhaka Elevated Expressway, Wireless",
+  "kind": "highway/bus_stop"
+ },
+ "Mouchak": {
+  "lat": 23.695386,
+  "lon": 90.495149,
+  "osm": "node/3520944622",
+  "label": "Mouchak Bus Stop, Mouchak Road, Mouchak",
+  "kind": "highway/bus_stop"
+ },
+ "Nabisco": {
+  "lat": 23.769646,
+  "lon": 90.400864,
+  "osm": "node/11939446956",
+  "label": "Nabisco Bus Stop, Bus station, Shahid Tajuddin Ahmad Avenue",
+  "kind": "amenity/bus_station"
+ },
+ "Tongi": {
+  "lat": 23.89379,
+  "lon": 90.403486,
+  "osm": "node/5229489533",
+  "label": "Tongi Bus Stop, Tongi Kaliganj Highway, Purbo Arichpur",
+  "kind": "highway/bus_stop"
+ },
+ "Station Road": {
+  "lat": 23.892656,
+  "lon": 90.401804,
+  "osm": "node/5203561173",
+  "label": "Station Road Bus Stop ষ্টেশন রোড বাস স্টপ, Dhaka-Mymensingh Highway, Purbo Arichpur",
+  "kind": "highway/bus_stop"
+ },
+ "Mill Gate": {
+  "lat": 23.896014,
+  "lon": 90.399377,
+  "osm": "node/5203607953",
+  "label": "Mill Gate Bus Stop মিল গেট বাস স্টপ, Dhaka-Mymensingh Highway, Purbo Arichpur",
+  "kind": "highway/bus_stop"
+ },
+ "Board Bazar": {
+  "lat": 23.945277,
+  "lon": 90.382737,
+  "osm": "node/5205634293",
+  "label": "Board Bazar Bus Stop বোর্ড বাজার বাস স্টপ, Dhaka-Mymensingh Highway, Gazipura",
+  "kind": "highway/bus_stop"
+ },
+ "Gazipur Bypass": {
+  "lat": 23.977448,
+  "lon": 90.380595,
+  "osm": "node/5116723767",
+  "label": "Vogra Bypass Bus Stop, Dhaka-Mymensingh, Board Bazar",
+  "kind": "highway/bus_stop"
+ },
+ "Konabari": {
+  "lat": 24.010942,
+  "lon": 90.321516,
+  "osm": "node/12169756250",
+  "label": "Konabari Bus Stop, Dhaka - Tangail Highway, Konabari",
+  "kind": "highway/bus_stop"
+ },
+ "Chandra": {
+  "lat": 24.047569,
+  "lon": 90.238797,
+  "osm": "node/12169756265",
+  "label": "Chandra Bus Stop, Nabinagar - Chandra Highway, Zirani",
+  "kind": "highway/bus_stop"
+ },
+ "Dhamrai": {
+  "lat": 23.911915,
+  "lon": 90.232055,
+  "osm": "node/5116727429",
+  "label": "Nayarhat Bus Stop, Dhaka - Aricha Highway, Islampur",
+  "kind": "highway/bus_stop"
+ },
+ "College Gate": {
+  "lat": 23.76942,
+  "lon": 90.368892,
+  "osm": "node/12514073424",
+  "label": "College Gate, Bus stop, Mirpur Road",
+  "kind": "highway/bus_stop"
+ },
+ "Asad Gate": {
+  "lat": 23.759861,
+  "lon": 90.373046,
+  "osm": "node/12014799492",
+  "label": "Asad Gate Bus stop, Mirpur Road, Geneva Camp",
+  "kind": "highway/bus_stop"
+ },
+ "Dhanmondi 27": {
+  "lat": 23.756032,
+  "lon": 90.375721,
+  "osm": "node/12009447484",
+  "label": "Dhanmondi 27 Bus stop, Mirpur Road, Lake Circus",
+  "kind": "highway/bus_stop"
+ },
+ "Dhanmondi 32": {
+  "lat": 23.75173,
+  "lon": 90.37787,
+  "osm": "node/5298917423",
+  "label": "Dhanmondi 32 No. Bus Stopage, Mirpur Road, Lalmatia",
+  "kind": "highway/bus_stop"
+ },
+ "Kalabagan": {
+  "lat": 23.748966,
+  "lon": 90.379521,
+  "osm": "node/12012266045",
+  "label": "Kalabagan West Bus Stop, Mirpur Road, Lake Circus",
+  "kind": "highway/bus_stop"
+ },
+ "City College": {
+  "lat": 23.739104,
+  "lon": 90.383317,
+  "osm": "node/11821930860",
+  "label": "Science Lab / City College Bus stop, Mirpur Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "New Market": {
+  "lat": 23.734223,
+  "lon": 90.384472,
+  "osm": "node/11821919116",
+  "label": "New Market Bus stop, Mirpur Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Nilkhet": {
+  "lat": 23.731901,
+  "lon": 90.385085,
+  "osm": "node/3560263193",
+  "label": "Nilkhet Bus Stop, Mirpur Road, Polashi",
+  "kind": "highway/bus_stop"
+ },
+ "Azimpur": {
+  "lat": 23.72925,
+  "lon": 90.386074,
+  "osm": "node/11818534607",
+  "label": "Eden Mohila College Bus stop, Azimpur Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Bakshi Bazar": {
+  "lat": 23.722559,
+  "lon": 90.395559,
+  "osm": "node/11818501325",
+  "label": "Bokshi Bazaar Bus stop, Bakshi Bazar Road, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Gulistan": {
+  "lat": 23.724595,
+  "lon": 90.411925,
+  "osm": "node/11818535608",
+  "label": "Gulistan Bus Stop, Shaheed Abrar Fahad Avenue, Kaptan Bazar",
+  "kind": "highway/bus_stop"
+ },
+ "Chittagong Road": {
+  "lat": 23.69726,
+  "lon": 90.509467,
+  "osm": "way/536585620",
+  "label": "Chittagong Road Car Rental Station, Shiddhirganj - Adamjee Road, Ati",
+  "kind": "amenity/car_rental"
+ },
+ "Kadamtali": {
+  "lat": 23.685184,
+  "lon": 90.448962,
+  "osm": "node/9383689420",
+  "label": "Kadamtali, Dhaka, Dhaka Metropolitan",
+  "kind": "place/suburb"
+ },
+ "Keraniganj": {
+  "lat": 23.688058,
+  "lon": 90.401345,
+  "osm": "node/11662143587",
+  "label": "Chunkutiya Matherkona Bus stop, Keraniganj, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Babubazar": {
+  "lat": 23.710699,
+  "lon": 90.40297,
+  "osm": "node/11749910390",
+  "label": "Babu Bazaar Bridge Bus stop, Babu Bazaar Bridge, Babubazar Bridge",
+  "kind": "highway/bus_stop"
+ },
+ "Malibagh Railgate": {
+  "lat": 23.749697,
+  "lon": 90.412635,
+  "osm": "node/12045952220",
+  "label": "Malibagh Railgate South Bus Stop, Dhaka Elevated Expressway, Wireless",
+  "kind": "highway/bus_stop"
+ },
+ "Hazipara": {
+  "lat": 23.86328,
+  "lon": 90.414724,
+  "osm": "node/9331599960",
+  "label": "Hazipara, Azampur, Dhaka",
+  "kind": "place/quarter"
+ },
+ "Rampura Bazar": {
+  "lat": 23.765029,
+  "lon": 90.424468,
+  "osm": "way/444927378",
+  "label": "Kacha Bazar Road, Daspara, East Rampura",
+  "kind": "highway/residential"
+ },
+ "Motijheel": {
+  "lat": 23.726833,
+  "lon": 90.42197,
+  "osm": "node/12033095971",
+  "label": "Motijheel Bus stop, Kamalapur Rd, Bank Colony",
+  "kind": "highway/bus_stop"
+ },
+ "Mogbazar": {
+  "lat": 23.712707,
+  "lon": 90.428611,
+  "osm": "node/11780032744",
+  "label": "Jonopath Mor Bus Stop, Dhaka Elevated Expressway, Maghbazar market",
+  "kind": "highway/bus_stop"
+ },
+ "Nandan Park": {
+  "lat": 24.031494,
+  "lon": 90.242021,
+  "osm": "node/12169756332",
+  "label": "Nandan Theme Park, Nabinagar - Chandra Highway, Baroipara",
+  "kind": "highway/bus_stop"
+ },
+ "Zirani Bazar": {
+  "lat": 23.993543,
+  "lon": 90.255636,
+  "osm": "node/2895322471",
+  "label": "Zirani Bazar, Nabinagar - Chandra Highway, Bhabanipur",
+  "kind": "highway/bus_stop"
+ },
+ "Baipayl": {
+  "lat": 23.937734,
+  "lon": 90.269589,
+  "osm": "node/12169756281",
+  "label": "Baipayl Bus Stop, Nabinagar - Chandra Highway, Baipail",
+  "kind": "highway/bus_stop"
+ },
+ "Nobinagar": {
+  "lat": 23.911852,
+  "lon": 90.2605,
+  "osm": "node/12169756303",
+  "label": "Nobinagar Bus Stop, N5, Savar DOHS",
+  "kind": "highway/bus_stop"
+ },
+ "Khamar Bari": {
+  "lat": 23.759127,
+  "lon": 90.383882,
+  "osm": "node/11928193364",
+  "label": "Khamar Bari Bus stop, Begum Rokeya Sharani, Monipuri Para",
+  "kind": "highway/bus_stop"
+ },
+ "Kamalapur": {
+  "lat": 23.731716,
+  "lon": 90.425473,
+  "osm": "node/12043393435",
+  "label": "Kamalapur Railway Station Bus stop, Outer Circular Road, Kamlapur Inland Container Depot",
+  "kind": "highway/bus_stop"
+ },
+ "Mirpur 14": {
+  "lat": 23.798712,
+  "lon": 90.386767,
+  "osm": "node/13266854319",
+  "label": "Mirpur 14 Bus stop, Mirpur road-14, Senapolli",
+  "kind": "highway/bus_stop"
+ },
+ "Mazar Road": {
+  "lat": 23.782981,
+  "lon": 90.347137,
+  "osm": "node/5237545228",
+  "label": "Mazar Road Bus Stop, Mirpur Road, Nonderbag",
+  "kind": "highway/bus_stop"
+ },
+ "Rupnagar": {
+  "lat": 23.827317,
+  "lon": 90.345365,
+  "osm": "node/13245710257",
+  "label": "Rupnagar Bus Stop, Bus stop, Beribad-Pallabih",
+  "kind": "highway/bus_stop"
+ },
+ "Beribadh": {
+  "lat": 23.8924,
+  "lon": 90.361481,
+  "osm": "node/12285190759",
+  "label": "Ashulia - Beribadh Mor Bus stop, Dhaka–Ashulia Elevated Expressway, Civil Aviation Staff Quarter",
+  "kind": "highway/bus_stop"
+ },
+ "Birulia": {
+  "lat": 23.85419,
+  "lon": 90.332421,
+  "osm": "node/13270088630",
+  "label": "Birulia Bus Stop, Bus stop, Birulia-Akran Road",
+  "kind": "highway/bus_stop"
+ },
+ "Ashulia": {
+  "lat": 23.8924,
+  "lon": 90.361481,
+  "osm": "node/12285190759",
+  "label": "Ashulia - Beribadh Mor Bus stop, Dhaka–Ashulia Elevated Expressway, Civil Aviation Staff Quarter",
+  "kind": "highway/bus_stop"
+ },
+ "Zirabo": {
+  "lat": 23.912948,
+  "lon": 90.31916,
+  "osm": "node/12293536752",
+  "label": "Zirabo Bus stop, Dhaka–Ashulia Elevated Expressway, Civil Aviation Staff Quarter",
+  "kind": "amenity/bus_station"
+ },
+ "Fantasy Kingdom": {
+  "lat": 23.934274,
+  "lon": 90.291488,
+  "osm": "way/550516604",
+  "label": "Fantasy Kingdom, Government Road, Norshinghpur",
+  "kind": "tourism/theme_park"
+ },
+ "Japan Garden City": {
+  "lat": 23.764705,
+  "lon": 90.357781,
+  "osm": "way/560921321",
+  "label": "Japan Garden City, Mohammadia Housing Society, Adabar",
+  "kind": "place/neighbourhood"
+ },
+ "Kazipara": {
+  "lat": 23.803543,
+  "lon": 90.377701,
+  "osm": "node/13264887895",
+  "label": "Krishi Bank Staff College Bus stop, Bus stop, Plot No - M-1/C",
+  "kind": "highway/bus_stop"
+ },
+ "Ring Road": {
+  "lat": 23.77045,
+  "lon": 90.359073,
+  "osm": "way/33832973",
+  "label": "Ring Road, Tikkapara, Johuri Moholla",
+  "kind": "highway/secondary"
+ },
+ "Sign Board": {
+  "lat": 23.953868,
+  "lon": 90.381283,
+  "osm": "node/12121815642",
+  "label": "Sign Board Bus stop, Dhaka-Mymensingh Highway, Gazipura",
+  "kind": "highway/bus_stop"
+ },
+ "Shonir Akhra": {
+  "lat": 23.702873,
+  "lon": 90.450406,
+  "osm": "node/3522844764",
+  "label": "Sonir-Akhra Bus Stop, Z1101, Daspara",
+  "kind": "highway/bus_stop"
+ },
+ "Jatrabari": {
+  "lat": 23.710179,
+  "lon": 90.43363,
+  "osm": "node/11726756269",
+  "label": "Jatrabari Bus stop, North Jatrabari, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Mugdapara": {
+  "lat": 23.731377,
+  "lon": 90.428664,
+  "osm": "node/12055120955",
+  "label": "Mugdapara Bus stop, Autish Dipankar Road, Sabujkanon",
+  "kind": "highway/bus_stop"
+ },
+ "Bashabo": {
+  "lat": 23.73924,
+  "lon": 90.427905,
+  "osm": "node/6387076020",
+  "label": "Bashabo North, Dhaka Elevated Expressway, Maghbazar market",
+  "kind": "highway/bus_stop"
+ },
+ "Khilgaon": {
+  "lat": 23.748106,
+  "lon": 90.423695,
+  "osm": "node/12045859740",
+  "label": "Khilgaon Bus Stop, Dhaka Elevated Expressway, Chowdhuripara Block C",
+  "kind": "highway/bus_stop"
+ },
+ "Gazipur Chourasta": {
+  "lat": 23.989106,
+  "lon": 90.381575,
+  "osm": "node/5209548509",
+  "label": "Gazipur Chowrasta, BRT Line 3, Chandona",
+  "kind": "highway/bus_stop",
+  "alias": "Gazipur Chowrasta"
+ },
+ "Duairipara": {
+  "lat": 23.827266,
+  "lon": 90.35654,
+  "osm": "way/1052903742",
+  "label": "Duaripara, Pallabi, Dhaka",
+  "kind": "place/quarter",
+  "alias": "Duaripara"
+ },
+ "Rupnagar Abashik": {
+  "lat": 23.816642,
+  "lon": 90.35609,
+  "osm": "node/2919828430",
+  "label": "Abashik Mor, Arambag main road, Rupnagar",
+  "kind": "highway/bus_stop"
+ },
+ "Shiyal Bari": {
+  "lat": 23.808195,
+  "lon": 90.358017,
+  "osm": "node/3016712240",
+  "label": "Shiyal Bari Mor Bus Stop, Hazi Road, Shialbari",
+  "kind": "highway/bus_stop"
+ },
+ "Proshika Moor": {
+  "lat": 24.222963,
+  "lon": 90.405068,
+  "osm": "node/5237404909",
+  "label": "Proshika Mor Bus Stop প্রশিকা মোড় বাস স্টপ, Mawna - Kaliakair Road, Mawna",
+  "kind": "highway/bus_stop",
+  "alias": "Proshika Mor"
+ },
+ "Shukrabad": {
+  "lat": 23.752466,
+  "lon": 90.377664,
+  "osm": "node/5298932621",
+  "label": "Shukrabad Bus Stopage, Mirpur Road, Lake Circus",
+  "kind": "highway/bus_stop"
+ },
+ "Jamgora": {
+  "lat": 23.958134,
+  "lon": 90.31309,
+  "osm": "node/5767693148",
+  "label": "Baghbari Madrasha Bus Stop, Jamgora-Bagbari Road, Gazipur",
+  "kind": "highway/bus_stop"
+ },
+ "Asulia Bazar": {
+  "lat": 23.876416,
+  "lon": 90.406136,
+  "osm": "way/1041896212",
+  "label": "Adam Ali Market Kacha Bazar, Dhaka–Ashulia Elevated Expressway, Civil Aviation Staff Quarter",
+  "kind": "shop/mall",
+  "alias": "Ashulia Bazar"
+ },
+ "Kamarpara": {
+  "lat": 23.891624,
+  "lon": 90.388566,
+  "osm": "node/12285149081",
+  "label": "Kamarpara Bus stop, Dhaka-Ashulia Highway, My Neighbourhood",
+  "kind": "highway/bus_stop"
+ },
+ "Sat rasta": {
+  "lat": 23.756811,
+  "lon": 90.398905,
+  "osm": "node/6150029910",
+  "label": "Sat Rasta, Tejturi Bazar, Kawran Bazar",
+  "kind": "junction/yes"
+ },
+ "Dhour": {
+  "lat": 23.893308,
+  "lon": 90.366608,
+  "osm": "node/2895200402",
+  "label": "Dhour Bus Stopage, Dhour Main Road, Bamnartek",
+  "kind": "highway/bus_stop"
+ },
+ "Tarabo": {
+  "lat": 23.740298,
+  "lon": 90.525439,
+  "osm": "node/5215615035",
+  "label": "Rupshi South Bound Bus Stop, Rupshi - Kanchan Road, Mugrakul",
+  "kind": "amenity/bus_station"
+ },
+ "Madanpur": {
+  "lat": 23.660388,
+  "lon": 90.566961,
+  "osm": "node/5117017487",
+  "label": "Langolband Bus Stop, Dhaka–Cumilla Highway, Madanpur",
+  "kind": "highway/bus_stop"
+ },
+ "Mohammadpur": {
+  "lat": 23.757188,
+  "lon": 90.360573,
+  "osm": "node/12014812841",
+  "label": "Mohammadpur Bus stop, Mohammadpur Beribadh Connecting Road, Green View Housing",
+  "kind": "highway/bus_stop"
+ },
+ "Science Lab": {
+  "lat": 23.738433,
+  "lon": 90.383666,
+  "osm": "node/3557784125",
+  "label": "Science Lab Bus Stop, Mirpur Road, Nilkhet",
+  "kind": "highway/bus_stop"
+ },
+ "Katabon": {
+  "lat": 23.738636,
+  "lon": 90.391419,
+  "osm": "node/11824661595",
+  "label": "Katabon Bus stop, Shahbagh Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Bata Signal": {
+  "lat": 23.738989,
+  "lon": 90.388255,
+  "osm": "node/3345602131",
+  "label": "Bata Signal Bus Stop, New Elephant Road, Katabon",
+  "kind": "highway/bus_stop"
+ },
+ "Arambagh Notre Dame College": {
+  "lat": 23.730043,
+  "lon": 90.420245,
+  "osm": "way/1492999867",
+  "label": "Notre Dame College Masjid, Dallas Goli, Arambag",
+  "kind": "amenity/place_of_worship"
+ },
+ "Chiriyakhana": {
+  "lat": 23.808867,
+  "lon": 90.345966,
+  "osm": "way/162747473",
+  "label": "South Zoo Lake, Nobaberbag, Dhaka",
+  "kind": "water/lake",
+  "alias": "Dhaka Zoo"
+ },
+ "Taltola": {
+  "lat": 23.783297,
+  "lon": 90.378527,
+  "osm": "node/3739984012",
+  "label": "Taltola, Begum Rokeya Sharani, Taltola",
+  "kind": "highway/bus_stop"
+ },
+ "Malibaag Moor": {
+  "lat": 23.744192,
+  "lon": 90.414246,
+  "osm": "way/480434204",
+  "label": "Malibagh mor, Chamelibag, Shantibagh",
+  "kind": "highway/primary_link",
+  "alias": "Malibagh Mor"
+ },
+ "Rajarbag": {
+  "lat": 23.737485,
+  "lon": 90.408679,
+  "osm": "node/5046245828",
+  "label": "Kakrail Bus Stop, Anjuman Mufidul Islam Road, Chamelibag",
+  "kind": "highway/bus_stop"
+ },
+ "Bangla College": {
+  "lat": 23.77548,
+  "lon": 90.391991,
+  "osm": "node/11936860611",
+  "label": "Shaheen College Dhaka Bus stop, Bir Uttam Ziaur Rahman Road, Shaheenbag",
+  "kind": "amenity/bus_station"
+ },
+ "Darussalam": {
+  "lat": 23.780047,
+  "lon": 90.354211,
+  "osm": "node/12500493275",
+  "label": "Darussalam Bus stop, Bus stop, Mirpur Road",
+  "kind": "highway/bus_stop"
+ },
+ "Dainik Bangla Moor": {
+  "lat": 23.730302,
+  "lon": 90.415289,
+  "osm": "node/6139734070",
+  "label": "Dainik Bangla Mor Bus Stop, Motijheel Road, Bank Colony",
+  "kind": "highway/bus_stop",
+  "alias": "Dainik Bangla Mor"
+ },
+ "Arambagh": {
+  "lat": 23.732013,
+  "lon": 90.420822,
+  "osm": "node/12033090027",
+  "label": "Arambagh Bus stop, Inner Circular Road, Bank Colony",
+  "kind": "highway/bus_stop"
+ },
+ "Gulshan 1": {
+  "lat": 23.774058,
+  "lon": 90.416,
+  "osm": "node/5563435220",
+  "label": "Dhaka Chaka Bus Stop, Bir Uttam Mir Shawkat Sarak, Gulshan 1",
+  "kind": "highway/bus_stop"
+ },
+ "Sayapabad": {
+  "lat": 23.71535,
+  "lon": 90.427544,
+  "osm": "way/367287834",
+  "label": "Sayedabad Bus Terminal, Autish Dipankar Road, Karatitola",
+  "kind": "amenity/bus_station",
+  "alias": "Sayedabad"
+ },
+ "Manik Nagar": {
+  "lat": 23.722485,
+  "lon": 90.428939,
+  "osm": "node/12057056990",
+  "label": "Manik Nagar Bus stop, Dhaka Elevated Expressway, Maghbazar market",
+  "kind": "highway/bus_stop"
+ },
+ "TT Para": {
+  "lat": 23.624956,
+  "lon": 90.502334,
+  "osm": "node/825618800",
+  "label": "Mission Para, Narayanganj Sadar Upazila, Narayanganj District",
+  "kind": "place/village"
+ },
+ "Manik Mia Avenue": {
+  "lat": 23.758547,
+  "lon": 90.375704,
+  "osm": "node/12009465955",
+  "label": "Manik Mian Avenue West Bus Stop, Manik Mia Avenue, Monipuri Para",
+  "kind": "highway/bus_stop"
+ },
+ "Maowa": {
+  "lat": 23.477904,
+  "lon": 90.253713,
+  "osm": "way/904270349",
+  "label": "Old Feri ghat Mosque, Kandi Para Rd, Mawa",
+  "kind": "building/mosque",
+  "alias": "Mawa Ghat"
+ },
+ "Dia Bari": {
+  "lat": 23.873849,
+  "lon": 90.36742,
+  "osm": "node/9065660512",
+  "label": "Diabari, Dhaka, Dhaka Metropolitan",
+  "kind": "place/suburb",
+  "alias": "Diabari"
+ },
+ "Old Airport": {
+  "lat": 23.772189,
+  "lon": 90.390127,
+  "osm": "node/11936848443",
+  "label": "Old Airport Bus stop, Shaheenbag Road, Shaheenbag",
+  "kind": "amenity/bus_station"
+ },
+ "Mirpur 12": {
+  "lat": 23.825104,
+  "lon": 90.370672,
+  "osm": "way/437400178",
+  "label": "Mirpur 12, Dhaka, Dhaka Metropolitan",
+  "kind": "boundary/administrative"
+ },
+ "Gulshan Bridge": {
+  "lat": 23.780372,
+  "lon": 90.412921,
+  "osm": "node/12006324895",
+  "label": "Gulshan Bridge Bus Stop, Bir Uttam A. K. Khandakar Road, Gulshan 1",
+  "kind": "highway/bus_stop"
+ },
+ "Pallabi": {
+  "lat": 23.827317,
+  "lon": 90.345365,
+  "osm": "node/13245710257",
+  "label": "Rupnagar Bus Stop, Bus stop, Beribad-Pallabih",
+  "kind": "highway/bus_stop"
+ },
+ "Dhakeshwari": {
+  "lat": 23.722474,
+  "lon": 90.389721,
+  "osm": "node/11818488152",
+  "label": "Dhakeshwari Mandir Bus stop, Azad Staff Quarter Dhakeshwari Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Matuail": {
+  "lat": 23.694896,
+  "lon": 90.466927,
+  "osm": "node/5128084511",
+  "label": "Matuail Bus Stop, Dhaka–Cumilla Highway, Madaninagar",
+  "kind": "highway/bus_stop"
+ },
+ "Rayerbag": {
+  "lat": 23.699592,
+  "lon": 90.457315,
+  "osm": "node/5128076268",
+  "label": "Rayerbag Bus Stop, Dhaka–Cumilla Highway, Madaninagar",
+  "kind": "highway/bus_stop"
+ },
+ "Chankhar Pul": {
+  "lat": 23.723833,
+  "lon": 90.400344,
+  "osm": "node/11801293500",
+  "label": "Chankhar Pul Bus Stop, Zahir Raihan Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Palashi": {
+  "lat": 23.72713,
+  "lon": 90.389635,
+  "osm": "way/367480853",
+  "label": "Palashi Bazar, Zahir Raihan Road, Polashi",
+  "kind": "amenity/marketplace"
+ },
+ "Sonargao": {
+  "lat": 23.749573,
+  "lon": 90.394873,
+  "osm": "way/32562242",
+  "label": "Pan Pacific Sonargaon Hotel Dhaka, Kazi Nazrul Islam Avenue, Bangla Motor",
+  "kind": "tourism/hotel",
+  "alias": "Pan Pacific Sonargaon"
+ },
+ "Chasara": {
+  "lat": 23.623732,
+  "lon": 90.499485,
+  "osm": "node/819614162",
+  "label": "Chasara Bus Stop, Dhaka-Narayanganj Link Road, Narayanganj",
+  "kind": "highway/bus_stop"
+ },
+ "Meghna Ghat": {
+  "lat": 23.619132,
+  "lon": 90.615803,
+  "osm": "way/693518906",
+  "label": "Meghna Ghat, Sonargaon, Sonargaon Upazila",
+  "kind": "place/Meghna Ghat"
+ },
+ "Kanchpur": {
+  "lat": 23.700464,
+  "lon": 90.520429,
+  "osm": "node/5116388691",
+  "label": "Kanchpur Bus Stop, Ati-Wapda Koloni-Bow Bazaar Road, Ati",
+  "kind": "highway/bus_stop"
+ },
+ "Kawlar": {
+  "lat": 23.846338,
+  "lon": 90.412221,
+  "osm": "node/12082231857",
+  "label": "Kawlar Rail Gate Bus stop, BRT Line 3, CAAB Colony",
+  "kind": "highway/bus_stop"
+ },
+ "Elevated Express Way": null,
+ "Tejgaon College": {
+  "lat": 23.75837,
+  "lon": 90.388613,
+  "osm": "node/6899661486",
+  "label": "Tejgaon College Bus Stop, Indira Road, Farmgate",
+  "kind": "highway/bus_stop"
+ },
+ "Khejur Bagan": {
+  "lat": 23.889819,
+  "lon": 90.321922,
+  "osm": "node/12169756237",
+  "label": "Khejur Bagan Bus Stop, Anowar Jung Road, Ashulia",
+  "kind": "highway/bus_stop"
+ },
+ "Songsod Bhaban": {
+  "lat": 23.762288,
+  "lon": 90.378548,
+  "osm": "way/24448328",
+  "label": "National Parliament House, Sangsad Bhaban Road, Monipuri Para",
+  "kind": "office/government",
+  "alias": "Jatiya Sangsad Bhaban"
+ },
+ "Vulta": {
+  "lat": 23.774906,
+  "lon": 90.560063,
+  "osm": "way/537648331",
+  "label": "ANUPAM HOSIERY INDUSTRIES PVT. LTD, VULTA, RUPGONJ ",
+  "kind": "building/yes"
+ },
+ "Kanchan Bridge": {
+  "lat": 23.738363,
+  "lon": 90.381664,
+  "osm": "way/299179273",
+  "label": "Kanchan, House No-13, Dhanmondi 1",
+  "kind": "building/house",
+  "alias": "Kanchan"
+ },
+ "Nila Market": null,
+ "300 Feet": {
+  "lat": 23.799464,
+  "lon": 90.363715,
+  "osm": "way/367724452",
+  "label": "60 Feet Road, Mollapara, West Monipur",
+  "kind": "highway/tertiary"
+ },
+ "Star Kabab": {
+  "lat": 23.747447,
+  "lon": 90.370713,
+  "osm": "node/12012251129",
+  "label": "Star Kabab Bus Stop, Satmasjid Road, Staff Quarter",
+  "kind": "highway/bus_stop"
+ },
+ "Dhanmondi": {
+  "lat": 23.756032,
+  "lon": 90.375721,
+  "osm": "node/12009447484",
+  "label": "Dhanmondi 27 Bus stop, Mirpur Road, Lake Circus",
+  "kind": "highway/bus_stop"
+ },
+ "Jigatola": {
+  "lat": 23.750699,
+  "lon": 90.368527,
+  "osm": "node/12012251026",
+  "label": "Sonkor Bus Stop, Sonkor Foot-Over Bridge, Dhanmondi Residential Area",
+  "kind": "highway/bus_stop"
+ },
+ "Balughat": {
+  "lat": 23.824809,
+  "lon": 90.393685,
+  "osm": "node/4580622994",
+  "label": "Manikdi Bus Stop, Biscuit Factory Goli, Balughat",
+  "kind": "highway/bus_stop"
+ },
+ "Cantonment": {
+  "lat": 23.790887,
+  "lon": 90.387795,
+  "osm": "node/13264888608",
+  "label": "Kochukhet - Cantonment Circle, Bus stop, Mirpur Road No.14",
+  "kind": "highway/bus_stop"
+ },
+ "Vashantek": {
+  "lat": 23.805855,
+  "lon": 90.388345,
+  "osm": "way/33782185",
+  "label": "Vashantek Road, Bhasantek, Dhamalkot",
+  "kind": "highway/tertiary"
+ },
+ "Dhanmondi 15": {
+  "lat": 23.744358,
+  "lon": 90.372885,
+  "osm": "node/12012285851",
+  "label": "Dhanmondi 15 Bus stop, Road 8A, Dhanmondi Residential Area",
+  "kind": "highway/bus_stop"
+ },
+ "Bosila": {
+  "lat": 23.745095,
+  "lon": 90.347553,
+  "osm": "node/5123958187",
+  "label": "Bosila Bus Stop, Shaheed Buddhijibi Bridge, Char Washpur",
+  "kind": "highway/bus_stop"
+ },
+ "Ghatar Char": {
+  "lat": 23.736237,
+  "lon": 90.336007,
+  "osm": "node/5662851684",
+  "label": "Ghatar Chor Govt Primary School, Ghatarchar Mor, Char Washpur",
+  "kind": "amenity/school"
+ },
+ "Postogola": {
+  "lat": 23.690768,
+  "lon": 90.431823,
+  "osm": "node/11726729107",
+  "label": "Narayanganj Bus Stop Bus stop, Dhaka Mawa Highway, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Dholairpar": {
+  "lat": 23.702791,
+  "lon": 90.435167,
+  "osm": "node/5185127957",
+  "label": "Dholairpar Bus Stop, Dhaka-Mawa Expressway, Nurbag",
+  "kind": "highway/bus_stop"
+ },
+ "Kuril Chourasta": {
+  "lat": 23.821359,
+  "lon": 90.418867,
+  "osm": "node/3498521660",
+  "label": "Kuril Bishwa Road Bus Stop, New Airport Road, Nikunja 1",
+  "kind": "highway/bus_stop",
+  "alias": "Kuril Bishwa Road"
+ },
+ "Eden College": {
+  "lat": 23.72925,
+  "lon": 90.386074,
+  "osm": "node/11818534607",
+  "label": "Eden Mohila College Bus stop, Azimpur Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Police Plaza": {
+  "lat": 23.772305,
+  "lon": 90.415735,
+  "osm": "node/5738472955",
+  "label": "Police Plaza, Hatir Jheel Link Road, South Badda",
+  "kind": "amenity/ferry_terminal"
+ },
+ "Gulshan 2": {
+  "lat": 23.794375,
+  "lon": 90.413307,
+  "osm": "node/5798282557",
+  "label": "Dhaka Chaka Bus Stop, Kamal Ataturk Avenue, Gulshan 2",
+  "kind": "highway/bus_stop"
+ },
+ "Uttara": {
+  "lat": 23.874391,
+  "lon": 90.390825,
+  "osm": "node/6950395904",
+  "label": "Bus Stop, Sonargaon Janapath, Sector 12",
+  "kind": "highway/bus_stop"
+ },
+ "Shib Bari": {
+  "lat": 23.729179,
+  "lon": 90.397838,
+  "osm": "way/381055171",
+  "label": "Shib bari, Kazi Motaher hossain vaban, Nimtali",
+  "kind": "building/yes"
+ },
+ "Tajmahal Road": {
+  "lat": 23.765515,
+  "lon": 90.362639,
+  "osm": "way/33085581",
+  "label": "Tajmahal Road, Aziz Moholla, Geneva Camp",
+  "kind": "highway/residential"
+ },
+ "Salimullah Road": {
+  "lat": 23.761072,
+  "lon": 90.363378,
+  "osm": "way/33085032",
+  "label": "Salimullah Road, Chanmia Housing, Bashbari",
+  "kind": "highway/unclassified"
+ },
+ "Jakir Hossain Road": {
+  "lat": 23.757811,
+  "lon": 90.365371,
+  "osm": "way/33798140",
+  "label": "Zakir Hossain Road, Lalmatia, Mohammadpur",
+  "kind": "highway/residential",
+  "alias": "Zakir Hossain Road"
+ },
+ "Baitul Mukarram": {
+  "lat": 23.729472,
+  "lon": 90.412617,
+  "osm": "way/186664126",
+  "label": "Baitul Mukarram National Mosque, Baitul Mokarram Road, Dilkusha",
+  "kind": "amenity/place_of_worship"
+ },
+ "Panthopoth": {
+  "lat": 23.752873,
+  "lon": 90.382751,
+  "osm": "way/167254973",
+  "label": "Panthapath, Lake Circus, Panthopath",
+  "kind": "highway/secondary",
+  "alias": "Panthapath"
+ },
+ "Shankar": {
+  "lat": 23.758512,
+  "lon": 90.374262,
+  "osm": "node/12009460906",
+  "label": "Lalmatiya Bus stop, Manik Mia Avenue, Lake Circus",
+  "kind": "highway/bus_stop"
+ },
+ "Janapoth Moor": {
+  "lat": 23.712612,
+  "lon": 90.428169,
+  "osm": "node/14352771263",
+  "label": "Janapath Mor, Autish Dipankar Road, Karatitola",
+  "kind": "junction/yes",
+  "alias": "Janapath Mor"
+ },
+ "Shibu Market": {
+  "lat": 23.644113,
+  "lon": 90.493485,
+  "osm": "way/511394610",
+  "label": "Ranima Plazza,Shibu Market, Dhaka-Narayanganj Link Road",
+  "kind": "amenity/marketplace"
+ },
+ "Jalkuri": {
+  "lat": 23.663721,
+  "lon": 90.486926,
+  "osm": "node/5185361290",
+  "label": "Jalkuri Bus Stop জালকুড়ি বাস স্টপ, Dhaka-Narayanganj Link Road, Bhuigar",
+  "kind": "highway/bus_stop"
+ },
+ "Khilgaon Khidmah Hospital": {
+  "lat": 23.749138,
+  "lon": 90.42017,
+  "osm": "way/332907624",
+  "label": "Khidmah Hospital, Dhaka Elevated Expressway, Chowdhuripara Block C",
+  "kind": "building/hospital",
+  "alias": "Khidmah Hospital"
+ },
+ "Metro Hall": {
+  "lat": 23.624336,
+  "lon": 90.50479,
+  "osm": "way/537045819",
+  "label": "New Metro Hall নিউ মেট্রো হলের, Nawab Sirajudulla Road, Dighu Babur Bazaar",
+  "kind": "amenity/cinema"
+ },
+ "Bangladesh Bank": {
+  "lat": 23.821398,
+  "lon": 90.257994,
+  "osm": "node/12480146493",
+  "label": "Bank Town, Bus stop, Dhaka - Aricha Highway",
+  "kind": "highway/bus_stop"
+ },
+ "Kuril Flyover": {
+  "lat": 23.825092,
+  "lon": 90.421183,
+  "osm": "node/12078080456",
+  "label": "BRTC Double Decker Bus Stop, Kuril Flyover, Nikunja 1",
+  "kind": "highway/bus_stop"
+ },
+ "Beribadh Tin Rastar Moor": null,
+ "Rayer Bazar": {
+  "lat": 23.744631,
+  "lon": 90.359631,
+  "osm": "node/12022673962",
+  "label": "Rayer Bazaar Bus stop, Beribadh Road, Sikdar Estate",
+  "kind": "highway/bus_stop"
+ },
+ "Sikder Medical College": {
+  "lat": 23.739785,
+  "lon": 90.359173,
+  "osm": "node/12025410899",
+  "label": "Z. H. Sikder Womens Medical College Masjid, Sikder Medical Road No.2, Sikdar Estate",
+  "kind": "amenity/place_of_worship"
+ },
+ "Hazaribag": {
+  "lat": 23.72981,
+  "lon": 90.371526,
+  "osm": "way/323587011",
+  "label": "Hazaribag Moneswar Road, Nobipur, Maneshwar",
+  "kind": "highway/unclassified"
+ },
+ "Kamrangirchar": {
+  "lat": 23.714547,
+  "lon": 90.381358,
+  "osm": "node/12028963991",
+  "label": "Kamrangirchar Bus Stop, Beribadh Road, Kamalbag",
+  "kind": "highway/bus_stop"
+ },
+ "Showari Ghat": {
+  "lat": 23.711437,
+  "lon": 90.394335,
+  "osm": "node/12028983349",
+  "label": "Showari Ghat Bus stop, Beribadh Road, Kamalbag",
+  "kind": "highway/bus_stop"
+ },
+ "Narsinghapur": null,
+ "Surabari": null,
+ "Jarun": null,
+ "Khilgaon flyover": {
+  "lat": 23.743799,
+  "lon": 90.426607,
+  "osm": "way/188459191",
+  "label": "Khilgaon Flyover, Shahjahanpur Railway Colony, South Bashabo",
+  "kind": "highway/primary"
+ },
+ "Golapbagh Chowrasta": {
+  "lat": 23.717293,
+  "lon": 90.429536,
+  "osm": "node/12057053446",
+  "label": "Golapbagh Chowrasta Bus stop, Dholpur Notun Rasta, Kazirbag",
+  "kind": "highway/bus_stop"
+ },
+ "Kazla": {
+  "lat": 23.711157,
+  "lon": 90.4435,
+  "osm": "node/9093413434",
+  "label": "Kajla, Dhaka, Dhaka Metropolitan",
+  "kind": "place/suburb",
+  "alias": "Kajla"
+ },
+ "Dayagonj": {
+  "lat": 23.710774,
+  "lon": 90.426477,
+  "osm": "node/11775069399",
+  "label": "Dayagunj Jelepara Kali Temple, dayagonj jelapara , Dhaka",
+  "kind": "amenity/place_of_worship"
+ },
+ "Dhupkhola": {
+  "lat": 23.708708,
+  "lon": 90.420596,
+  "osm": "node/11775088539",
+  "label": "Murgitola Bus stop, Mir Hajirbag New Rd, Dhaka",
+  "kind": "highway/bus_stop"
+ },
+ "Ittefaq Moor": {
+  "lat": 23.753853,
+  "lon": 90.392337,
+  "osm": "way/296527151",
+  "label": "Ittefaq Bhaban, Kazi Nazrul Islam Avenue, Tejturi Bazar",
+  "kind": "building/commercial",
+  "alias": "Ittefaq Bhaban"
+ },
+ "Tolarbag": {
+  "lat": 23.787194,
+  "lon": 90.353776,
+  "osm": "node/13257966516",
+  "label": "Tolarbag Bus Stop, Bus stop, Darus Salam Road",
+  "kind": "highway/bus_stop"
+ },
+ "Manikganj": {
+  "lat": 23.799032,
+  "lon": 90.235332,
+  "osm": "node/12169756191",
+  "label": "Binnadangi Bazar Bus Stop, R504, Singair Subdistrict",
+  "kind": "highway/bus_stop"
+ },
+ "Paturia": {
+  "lat": 23.789317,
+  "lon": 89.809967,
+  "osm": "node/12169756163",
+  "label": "Paturia Ghat, Dhaka - Aricha Highway, Paturia",
+  "kind": "highway/bus_stop",
+  "alias": "Paturia Ghat"
+ },
+ "Chalantika Mor": {
+  "lat": 23.709121,
+  "lon": 90.42195,
+  "osm": "node/3740888031",
+  "label": "Chalantika Engineering, Dholaikhal Road, truck stand",
+  "kind": "shop/hardware",
+  "alias": "Chalantika"
+ },
+ "Mirpur 6": {
+  "lat": 23.80963,
+  "lon": 90.36101,
+  "osm": "node/3016703130",
+  "label": "Proshika More Bus Stop, Milk Vita Road, Mirpur 6",
+  "kind": "highway/bus_stop"
+ },
+ "Joydebpur": {
+  "lat": 24.000123,
+  "lon": 90.423531,
+  "osm": "node/13592133792",
+  "label": "Joydebpur, Gazipur, Gazipur Sadar Upazila",
+  "kind": "place/suburb"
+ },
+ "Sreepur": {
+  "lat": 24.141264,
+  "lon": 90.418086,
+  "osm": "node/5211576470",
+  "label": "Bhabanipur Bus Stop ভবানিপুর বাস স্টপ, Dhaka-Mymensingh Highway, Hotapara",
+  "kind": "highway/bus_stop"
+ },
+ "Barmi": {
+  "lat": 24.245285,
+  "lon": 90.522481,
+  "osm": "node/9201886207",
+  "label": "Barmi, Sreepur Upazila (Gazipur), Gazipur District",
+  "kind": "place/village",
+  "alias": "Barmi Sreepur"
+ },
+ "Jurain": {
+  "lat": 23.693819,
+  "lon": 90.434613,
+  "osm": "node/5183327535",
+  "label": "Jurain Rail Gate Bus Stop, N8, Janata Market",
+  "kind": "highway/bus_stop"
+ },
+ "Fakirapul": {
+  "lat": 23.73255,
+  "lon": 90.416987,
+  "osm": "node/12033114059",
+  "label": "Fakirapul Jame Masjid, sukkur paglar golli, Fakirapool",
+  "kind": "amenity/place_of_worship"
+ },
+ "Rajendrapur": {
+  "lat": 23.663333,
+  "lon": 90.390119,
+  "osm": "node/5182914547",
+  "label": "Rajendrapur Bus Stop, Dhaka - Mawa Hwy, Baghair",
+  "kind": "highway/bus_stop"
+ },
+ "Tikatuli": {
+  "lat": 23.717629,
+  "lon": 90.419673,
+  "osm": "node/11782397304",
+  "label": "Tikatuli Bus Stop, Dhaka-Chittagong Highway, Kaptan Bazar",
+  "kind": "highway/bus_stop"
+ },
+ "Gandaria": {
+  "lat": 23.70608,
+  "lon": 90.426386,
+  "osm": "way/370826610",
+  "label": "Gandaria railway Slum, West Jatrabari, Gendaria",
+  "kind": "landuse/residential"
+ },
+ "IDB": {
+  "lat": 23.778205,
+  "lon": 90.379513,
+  "osm": "way/969276763",
+  "label": "Islamic Development Bank (IDB) Building, Begum Rokeya Sharani, Taltola",
+  "kind": "building/commercial"
+ },
+ "Shimultola": {
+  "lat": 23.937403,
+  "lon": 90.285714,
+  "osm": "node/12169756319",
+  "label": "Shimultola Bus Stand, Ashulia Highway, Ashulia",
+  "kind": "highway/bus_stop"
+ },
+ "Palli Bidyut": {
+  "lat": 23.924449,
+  "lon": 90.263527,
+  "osm": "node/12169756316",
+  "label": "Palli Bidyut Bus Stop, PBS Road, Savar DOHS",
+  "kind": "highway/bus_stop"
+ },
+ "Savar Cantonment": {
+  "lat": 23.917256,
+  "lon": 90.260387,
+  "osm": "node/12169756307",
+  "label": "Savar Cantonment, Nabinagar - Chandra Highway, Savar DOHS",
+  "kind": "highway/bus_stop"
+ },
+ "Victoria Park": {
+  "lat": 23.709212,
+  "lon": 90.41235,
+  "osm": "way/34339923",
+  "label": "Bahadur Shah Park, Koltabazar, Bangla Bazar",
+  "kind": "leisure/park"
+ },
+ "Sanarpar": {
+  "lat": 23.694911,
+  "lon": 90.490249,
+  "osm": "node/3518348924",
+  "label": "sanarpar bus stop, Dhaka–Cumilla Highway, Madaninagar",
+  "kind": "highway/bus_stop"
+ },
+ "South Banasree": {
+  "lat": 23.767896,
+  "lon": 90.422987,
+  "osm": "node/3500682131",
+  "label": "Rampura Bus Stop, Banasree-Hatirjheel U Loop, Daspara",
+  "kind": "highway/bus_stop"
+ },
+ "Shonbari Sreenagar": null,
+ "Nimtola": {
+  "lat": 23.615802,
+  "lon": 90.332066,
+  "osm": "node/11637201816",
+  "label": "Nimtola Bus stop, Dhaka - Mawa Hwy, Solepur",
+  "kind": "highway/bus_stop"
+ },
+ "Kuchimura": null,
+ "Hasnabad": {
+  "lat": 23.683126,
+  "lon": 90.422607,
+  "osm": "node/12440860422",
+  "label": "Hasnabad Bus Stop, Hasnabad Housing Center Rd, Mokampara",
+  "kind": "highway/bus_stop"
+ },
+ "Mirpur 13": {
+  "lat": 23.804518,
+  "lon": 90.376564,
+  "osm": "node/13264873575",
+  "label": "Mirpur 13, Bus stop, Mirpur 14 Rd",
+  "kind": "highway/bus_stop"
+ },
+ "Kochukhet": {
+  "lat": 23.790887,
+  "lon": 90.387795,
+  "osm": "node/13264888608",
+  "label": "Kochukhet - Cantonment Circle, Bus stop, Mirpur Road No.14",
+  "kind": "highway/bus_stop"
+ },
+ "Workshop": {
+  "lat": 23.788421,
+  "lon": 90.391234,
+  "osm": "node/5879998463",
+  "label": "Workshop Bus Stop, Shadheenata Shoroni, Chairman Bari",
+  "kind": "highway/bus_stop"
+ },
+ "Saudi Colony": {
+  "lat": 23.778344,
+  "lon": 90.389365,
+  "osm": "node/5880031445",
+  "label": "Saudi Colony Bus Stop, Bir Uttam Ziaur Rahman Road, Arjotpara",
+  "kind": "highway/bus_stop"
+ },
+ "Mirpur": {
+  "lat": 23.803658,
+  "lon": 90.361466,
+  "osm": "node/13260941569",
+  "label": "Mirpur College Bus stop, Mirpur 10 Road, Kolwala Para",
+  "kind": "highway/bus_stop"
+ },
+ "Garrison": {
+  "lat": 23.802413,
+  "lon": 90.395533,
+  "osm": "node/2847739316",
+  "label": "Garrison Bus Stop, Kurmitola Road, Nirjhor Residential",
+  "kind": "highway/bus_stop"
+ },
+ "Adamjee School": {
+  "lat": 23.634919,
+  "lon": 90.511834,
+  "osm": "node/5199792074",
+  "label": "IET School Bus Stop আই ই টি স্কুল বাস স্টপ, Shiddhirganj - Adamjee Road, Ati",
+  "kind": "highway/bus_stop"
+ },
+ "Bot tola": {
+  "lat": 23.798883,
+  "lon": 90.343452,
+  "osm": "node/13251912785",
+  "label": "Bot Tola Mor Diabari, Bus stop, N501",
+  "kind": "highway/bus_stop"
+ },
+ "Signal": {
+  "lat": 23.738989,
+  "lon": 90.388255,
+  "osm": "node/3345602131",
+  "label": "Bata Signal Bus Stop, New Elephant Road, Katabon",
+  "kind": "highway/bus_stop"
+ },
+ "CMH": {
+  "lat": 23.814334,
+  "lon": 90.398087,
+  "osm": "way/502997496",
+  "label": "Combined Military Hospital (CMH), Kurmitola Road, Nirjhor Residential",
+  "kind": "amenity/hospital"
+ }
+}
