@@ -126,6 +126,7 @@ ThemeData buildTheme(Brightness b) {
       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(999), borderSide: BorderSide(color: C.primary, width: 1.5)),
     ),
     chipTheme: base.chipTheme.copyWith(backgroundColor: C.card, selectedColor: C.secondary, side: BorderSide(color: C.border), shape: const StadiumBorder()),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(backgroundColor: C.primary, foregroundColor: Colors.white),
     dividerTheme: DividerThemeData(color: C.border, space: 1),
   );
 }

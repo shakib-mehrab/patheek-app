@@ -69,7 +69,9 @@ jobs:
           # arm64 first: v1.0.0 of the app installs the first .apk it finds, and most phones are arm64.
           for abi in arm64-v8a armeabi-v7a x86_64; do cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "pathik-$abi.apk"; done
           FILES="pathik-arm64-v8a.apk pathik-armeabi-v7a.apk pathik-x86_64.apk"
-          NOTES="$(git tag -l --format='%(contents)' '${{ steps.v.outputs.tag }}')"
+          # checkout leaves the tag pointing at the commit; fetch the annotated tag to read its message
+          git fetch --force origin "refs/tags/${{ steps.v.outputs.tag }}:refs/tags/${{ steps.v.outputs.tag }}"
+          NOTES="$(git tag -l --format='%(contents:subject)%0a%0a%(contents:body)' '${{ steps.v.outputs.tag }}' | sed '/^-----BEGIN PGP/,$d')"
           [ -z "$NOTES" ] && NOTES="Pathik ${{ steps.v.outputs.name }}"
           if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
             gh release upload "${{ steps.v.outputs.tag }}" $FILES --clobber

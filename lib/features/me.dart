@@ -69,7 +69,7 @@ class MePage extends StatelessWidget {
                     future: PackageInfo.fromPlatform(),
                     builder: (c, s) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(tx('অ্যাপ আপডেট', 'App updates'), style: const TextStyle(fontWeight: FontWeight.w600)),
-                      Text('${tx('ভার্সন', 'Version')} ${s.data?.version ?? '…'} (${s.data?.buildNumber ?? ''})', style: TextStyle(fontSize: 13, color: C.mutedFg)),
+                      Text('${tx('ভার্সন', 'Version')} ${s.data?.version ?? '…'} (${s.data == null ? '' : Updater.buildOf(s.data!.buildNumber)})', style: TextStyle(fontSize: 13, color: C.mutedFg)),
                     ]),
                   ),
                 ),
