@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../community/engagement.dart';
+import '../community/trust.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
@@ -9,7 +11,15 @@ import '../data/repository.dart';
 import '../data/saved.dart';
 import '../widgets/common.dart';
 
-enum DirKind { food, stay, market }
+enum DirKind {
+  food('restaurants', 'restaurants'),
+  stay('hotels', 'stays'),
+  market('markets', 'markets');
+
+  /// Firestore collection for likes / reviews, and the item type / dataset name the website uses.
+  final String coll, type;
+  const DirKind(this.coll, this.type);
+}
 
 class DirectoryPage extends StatefulWidget {
   final DirKind kind;
@@ -61,7 +71,7 @@ class _DirectoryPageState extends State<DirectoryPage> {
           for (final p in all) {
             counts[p.district ?? ''] = (counts[p.district ?? ''] ?? 0) + 1;
           }
-          var list = all.where((p) => (district.isEmpty || p.district == district) && matches(q, [p.name, p.nameBn, p.address, p.kind, ...p.cuisine])).toList();
+          var list = all.where((p) => (district.isEmpty || p.district == district) && matches(q, [p.name, p.nameBn, p.address, p.kind, p.kindName, ...p.cuisine])).toList();
           if (me != null) {
             list.sort((a, b) => haversineM(me!.latitude, me!.longitude, a.lat, a.lon).compareTo(haversineM(me!.latitude, me!.longitude, b.lat, b.lon)));
           }
@@ -77,7 +87,7 @@ class _DirectoryPageState extends State<DirectoryPage> {
                     child: DropdownButtonFormField<String>(
                       initialValue: district,
                       isExpanded: true,
-                      decoration: InputDecoration(contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8), border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)), enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.border))),
+                      decoration: InputDecoration(contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8), border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)), enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: C.border))),
                       items: [
                         DropdownMenuItem(value: '', child: Text(tx('সব জেলা', 'All districts'))),
                         for (final x in ds) if ((counts[x.id] ?? 0) > 0) DropdownMenuItem(value: x.id, child: Text('${x.name} (${bn(counts[x.id]!)})')),
@@ -89,7 +99,7 @@ class _DirectoryPageState extends State<DirectoryPage> {
                   OutlinedButton.icon(onPressed: locating ? null : _nearMe, icon: locating ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.near_me, size: 16), label: Text(tx('কাছে', 'Near me'))),
                 ]),
                 const SizedBox(height: 6),
-                Text('${bn(list.length)} ${tx('টি পাওয়া গেছে', 'found')}', style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+                Text('${bn(list.length)} ${tx('টি পাওয়া গেছে', 'found')}', style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
               ]),
             ),
             SliverPadding(
@@ -101,7 +111,7 @@ class _DirectoryPageState extends State<DirectoryPage> {
               ),
             ),
             if (list.length > shown) SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: OutlinedButton(onPressed: () => setState(() => shown += 30), child: Text(tx('আরও দেখুন', 'Show more'))))),
-            const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.all(16), child: Text('© OpenStreetMap contributors (ODbL)', style: TextStyle(fontSize: 12, color: C.mutedFg)))),
+            SliverToBoxAdapter(child: Padding(padding: EdgeInsets.all(16), child: Text('© OpenStreetMap contributors (ODbL)', style: TextStyle(fontSize: 12, color: C.mutedFg)))),
           ]);
         },
       ),
@@ -114,6 +124,29 @@ class _PoiCard extends StatelessWidget {
   final Position? me;
   final DirKind kind;
   const _PoiCard({required this.p, required this.me, required this.kind});
+
+  void _reviews(BuildContext context) => showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (ctx) => DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.75,
+          maxChildSize: 0.95,
+          builder: (ctx, sc) => ListView(
+            controller: sc,
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(ctx).bottom),
+            children: [
+              Text(p.title, style: Theme.of(ctx).textTheme.titleLarge),
+              if (p.address != null) Text(p.address!, style: TextStyle(fontSize: 13, color: C.mutedFg)),
+              const SizedBox(height: 12),
+              EngagementSection(coll: kind.coll, id: p.id),
+              const Divider(height: 24),
+              TrustFooter(itemKey: itemKeyOf(kind.type, p.id), itemType: kind.type, itemName: p.title),
+            ],
+          ),
+        ),
+      );
   @override
   Widget build(BuildContext context) {
     final open = openNow(p.openingHours);
@@ -124,20 +157,21 @@ class _PoiCard extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(p.title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15.5)),
-              Text([p.kind, if (p.cuisine.isNotEmpty) p.cuisine.take(3).join(', '), p.address].whereType<String>().where((s) => s.isNotEmpty).join(' · '), style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+              Text([p.kindName, if (p.cuisine.isNotEmpty) p.cuisine.take(3).join(', '), p.address].whereType<String>().where((s) => s.isNotEmpty).join(' · '), style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
             ]),
           ),
           ValueListenableBuilder(valueListenable: Saved.items, builder: (_, _, _) => IconButton(visualDensity: VisualDensity.compact, onPressed: () => Saved.toggle(SavedItem(key, p.title, p.address ?? '', mapsUrl(p.lat, p.lon))), icon: Icon(Saved.has(key) ? Icons.bookmark : Icons.bookmark_border, color: C.primary))),
         ]),
         Wrap(spacing: 6, runSpacing: 4, children: [
-          if (open != null) Pill(open ? tx('এখন খোলা', 'Open now') : tx('এখন বন্ধ', 'Closed now'), bg: open ? C.secondary : const Color(0xFFFDE8E8), fg: open ? C.primary : C.destructive),
+          if (open != null) Pill(open ? tx('এখন খোলা', 'Open now') : tx('এখন বন্ধ', 'Closed now'), bg: open ? C.secondary : C.destructive.withValues(alpha: 0.12), fg: open ? C.primary : C.destructive),
           if (me != null) Pill(distance(haversineM(me!.latitude, me!.longitude, p.lat, p.lon)), icon: Icons.near_me),
         ]),
         const SizedBox(height: 6),
         Wrap(spacing: 8, children: [
           MapButtons(p.lat, p.lon),
           if (p.phone != null) OutlinedButton.icon(onPressed: () => openUrl('tel:${p.phone!.split(';').first.trim()}'), icon: const Icon(Icons.call, size: 16), label: Text(tx('কল', 'Call'))),
-          if (p.website != null) IconButton(onPressed: () => openUrl(p.website!), icon: const Icon(Icons.language, color: C.primary)),
+          if (p.website != null) IconButton(onPressed: () => openUrl(p.website!), icon: Icon(Icons.language, color: C.primary)),
+          TextButton.icon(onPressed: () => _reviews(context), icon: const Icon(Icons.forum_outlined, size: 18), label: Text(tx('রিভিউ', 'Reviews'))),
         ]),
       ]),
     );

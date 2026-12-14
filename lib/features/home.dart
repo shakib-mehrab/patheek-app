@@ -43,7 +43,7 @@ class _HomePageState extends State<HomePage> {
         bottom: false,
         child: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
           Row(children: [
-            Text(tx('পথিক', 'Pathik'), style: const TextStyle(fontFamily: display, fontWeight: FontWeight.w700, fontSize: 30, color: C.primary)),
+            Text(tx('পথিক', 'Pathik'), style: TextStyle(fontFamily: display, fontWeight: FontWeight.w700, fontSize: 30, color: C.primary)),
             const Spacer(),
             const LangToggle(),
           ]),
@@ -52,7 +52,7 @@ class _HomePageState extends State<HomePage> {
             controller: _q,
             textInputAction: TextInputAction.search,
             onSubmitted: (v) => context.push('/search?q=${Uri.encodeComponent(v.trim())}'),
-            decoration: InputDecoration(hintText: tx('কোথায় যাবেন? স্টেশন, জায়গা, খাবার…', 'Where to? Station, place, food…'), prefixIcon: const Icon(Icons.search, color: C.mutedFg)),
+            decoration: InputDecoration(hintText: tx('কোথায় যাবেন? স্টেশন, জায়গা, খাবার…', 'Where to? Station, place, food…'), prefixIcon: Icon(Icons.search, color: C.mutedFg)),
           ),
           const SizedBox(height: 14),
           const _BusCard(),
@@ -92,10 +92,10 @@ class _HomePageState extends State<HomePage> {
                   borderColor: C.warnBorder,
                   onTap: () => context.push('/train'),
                   child: Row(children: [
-                    const Icon(Icons.warning_amber_rounded, color: C.warn),
+                    Icon(Icons.warning_amber_rounded, color: C.warn),
                     const SizedBox(width: 10),
                     Expanded(child: Text('${tx('আজ', 'Today')} ${dayName(today)} — ${bn(off)}${tx('টি আন্তঃনগর ট্রেন বন্ধ', ' intercity trains are off')}', style: const TextStyle(fontSize: 14))),
-                    Text(tx('দেখুন', 'See'), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w600)),
+                    Text(tx('দেখুন', 'See'), style: TextStyle(color: C.primary, fontWeight: FontWeight.w600)),
                   ]),
                 ),
               );
@@ -127,7 +127,7 @@ class _HomePageState extends State<HomePage> {
                           NetImage(p.image!.replaceAll('width=800', 'width=480'), height: 120, width: 168),
                           const SizedBox(height: 6),
                           Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
-                          Text('${p.categoryName} · ${dn[p.district] ?? ''}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, color: C.mutedFg)),
+                          Text('${p.categoryName} · ${dn[p.district] ?? ''}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: C.mutedFg)),
                         ]),
                       ),
                     );
@@ -142,15 +142,15 @@ class _HomePageState extends State<HomePage> {
             borderColor: C.secondary,
             onTap: () => context.push('/sources'),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Icon(Icons.verified_user_outlined, color: C.primary),
+              Icon(Icons.verified_user_outlined, color: C.primary),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(tx('তথ্যগুলো কোথা থেকে আসছে?', 'Where does this info come from?'), style: const TextStyle(fontWeight: FontWeight.w600, color: C.secondaryFg)),
+                  Text(tx('তথ্যগুলো কোথা থেকে আসছে?', 'Where does this info come from?'), style: TextStyle(fontWeight: FontWeight.w600, color: C.secondaryFg)),
                   const SizedBox(height: 4),
-                  Text(tx('বাংলাদেশ রেলওয়ে, DMTCL/DTCA, বিআরটিএ, OpenStreetMap, Wikipedia ও পথিক কমিউনিটি।', 'Bangladesh Railway, DMTCL/DTCA, BRTA, OpenStreetMap, Wikipedia and the Pathik community.'), style: const TextStyle(fontSize: 13.5, color: C.secondaryFg)),
+                  Text(tx('বাংলাদেশ রেলওয়ে, DMTCL/DTCA, বিআরটিএ, OpenStreetMap, Wikipedia ও পথিক কমিউনিটি।', 'Bangladesh Railway, DMTCL/DTCA, BRTA, OpenStreetMap, Wikipedia and the Pathik community.'), style: TextStyle(fontSize: 13.5, color: C.secondaryFg)),
                   const SizedBox(height: 6),
-                  Text('${tx('সব উৎস', 'All sources')} →', style: const TextStyle(color: C.primary, fontWeight: FontWeight.w600)),
+                  Text('${tx('সব উৎস', 'All sources')} →', style: TextStyle(color: C.primary, fontWeight: FontWeight.w600)),
                 ]),
               ),
             ]),
@@ -226,7 +226,7 @@ class _MetroRouteCardState extends State<_MetroRouteCard> {
             onTap: () => context.push('/metro'),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Text(tx('আপনার রুট · মেট্রো', 'Your route · Metro'), style: const TextStyle(fontSize: 13, color: C.mutedFg)),
+                Text(tx('আপনার রুট · মেট্রো', 'Your route · Metro'), style: TextStyle(fontSize: 13, color: C.mutedFg)),
                 const Spacer(),
                 Pill(tx('সময়সূচি অনুযায়ী', 'By the timetable')),
               ]),
@@ -236,7 +236,7 @@ class _MetroRouteCardState extends State<_MetroRouteCard> {
               Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                 if (next.isNotEmpty)
                   Text.rich(TextSpan(children: [
-                    TextSpan(text: bn(next[0]), style: const TextStyle(fontFamily: display, fontSize: 38, fontWeight: FontWeight.w700, color: C.transport, height: 1.1)),
+                    TextSpan(text: bn(next[0]), style: TextStyle(fontFamily: display, fontSize: 38, fontWeight: FontWeight.w700, color: C.transport, height: 1.1)),
                     TextSpan(text: ' ${tx('মিনিট', 'min')}', style: const TextStyle(fontSize: 16)),
                   ]))
                 else
@@ -245,7 +245,7 @@ class _MetroRouteCardState extends State<_MetroRouteCard> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 6),
-                    child: Text('${next.length > 1 ? '${tx('পরেরটা', 'next')} ${bn(next[1])} ${tx('মিনিট', 'min')} · ' : ''}${tx('ভাড়া', 'Fare')} ${taka(m.fare(a.id, b.id))}', style: const TextStyle(fontSize: 13.5, color: C.mutedFg)),
+                    child: Text('${next.length > 1 ? '${tx('পরেরটা', 'next')} ${bn(next[1])} ${tx('মিনিট', 'min')} · ' : ''}${tx('ভাড়া', 'Fare')} ${taka(m.fare(a.id, b.id))}', style: TextStyle(fontSize: 13.5, color: C.mutedFg)),
                   ),
                 ),
               ]),

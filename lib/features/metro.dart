@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../community/trust.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
@@ -54,9 +55,9 @@ class _MetroLineStripState extends State<MetroLineStrip> {
                 top: t.dir == Dir.toMotijheel ? 4 : 30,
                 child: Icon(t.dir == Dir.toMotijheel ? Icons.arrow_right_alt : Icons.arrow_back, size: 14, color: C.destructive),
               ),
-            Positioned(left: 0, top: 44, child: Text(ops.first.name, style: const TextStyle(fontSize: 11.5, color: C.mutedFg))),
-            Positioned(right: 0, top: 44, child: Text(ops.last.name, style: const TextStyle(fontSize: 11.5, color: C.mutedFg))),
-            Positioned(left: 0, right: 0, top: 44, child: Center(child: Text('${bn(trains.length)} ${tx('টি ট্রেন লাইনে', 'trains on the line')}', style: const TextStyle(fontSize: 11.5, color: C.destructive)))),
+            Positioned(left: 0, top: 44, child: Text(ops.first.name, style: TextStyle(fontSize: 11.5, color: C.mutedFg))),
+            Positioned(right: 0, top: 44, child: Text(ops.last.name, style: TextStyle(fontSize: 11.5, color: C.mutedFg))),
+            Positioned(left: 0, right: 0, top: 44, child: Center(child: Text('${bn(trains.length)} ${tx('টি ট্রেন লাইনে', 'trains on the line')}', style: TextStyle(fontSize: 11.5, color: C.destructive)))),
           ]),
         );
       }),
@@ -105,7 +106,7 @@ class _MetroPageState extends State<MetroPage> {
                     child: Column(children: [
                       Row(children: [
                         Expanded(child: _StationDrop(label: tx('কোথা থেকে', 'From'), value: from, stations: ops, onChanged: (v) => setState(() { from = v; _save(); }))),
-                        IconButton(onPressed: () => setState(() { final x = from; from = to; to = x; _save(); }), icon: const Icon(Icons.swap_horiz, color: C.primary)),
+                        IconButton(onPressed: () => setState(() { final x = from; from = to; to = x; _save(); }), icon: Icon(Icons.swap_horiz, color: C.primary)),
                         Expanded(child: _StationDrop(label: tx('কোথায়', 'To'), value: to, stations: ops, onChanged: (v) => setState(() { to = v; _save(); }))),
                       ]),
                       if (a != null && b != null && a.id != b.id) ...[
@@ -127,7 +128,7 @@ class _MetroPageState extends State<MetroPage> {
                       Text('• ${tx('স্টেশনে সর্বোচ্চ', 'You can stay inside for at most')} ${bn(m.rules['maxStayMinutes'] ?? 60)} ${tx('মিনিট থাকা যায়', 'minutes')}', style: const TextStyle(fontSize: 13.5)),
                       if (m.peakBn.isNotEmpty) Text('• ${tx(m.peakBn, 'Busiest 8–10 am and 5–8 pm')}', style: const TextStyle(fontSize: 13.5)),
                       const SizedBox(height: 4),
-                      Text(m.fareNote, style: const TextStyle(fontSize: 12, color: C.mutedFg)),
+                      Text(m.fareNote, style: TextStyle(fontSize: 12, color: C.mutedFg)),
                     ]),
                   ),
                   SectionTitle(tx('স্টেশনসমূহ', 'Stations')),
@@ -159,7 +160,7 @@ class _StationDrop extends StatelessWidget {
   Widget build(BuildContext context) => DropdownButtonFormField<String>(
         initialValue: stations.any((s) => s.id == value) ? value : null,
         isExpanded: true,
-        decoration: InputDecoration(labelText: label, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)), enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.border))),
+        decoration: InputDecoration(labelText: label, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)), enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: C.border))),
         items: [for (final s in stations) DropdownMenuItem(value: s.id, child: Text(s.name, overflow: TextOverflow.ellipsis))],
         onChanged: onChanged,
       );
@@ -177,13 +178,13 @@ class _FareResult extends StatelessWidget {
     final next = nextAt(m, a.id, dir, n: 3);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Text(taka(fare), style: const TextStyle(fontFamily: display, fontSize: 40, fontWeight: FontWeight.w700, color: C.primary, height: 1)),
+        Text(taka(fare), style: TextStyle(fontFamily: display, fontSize: 40, fontWeight: FontWeight.w700, color: C.primary, height: 1)),
         const SizedBox(width: 10),
-        Expanded(child: Text('${tx('একক টিকিট · পাসে', 'Single ticket · with pass')} ${taka(card)}', style: const TextStyle(color: C.mutedFg))),
+        Expanded(child: Text('${tx('একক টিকিট · পাসে', 'Single ticket · with pass')} ${taka(card)}', style: TextStyle(color: C.mutedFg))),
         Pill(m.fareExact(a.id, b.id) ? tx('সরকারি', 'Official') : tx('আনুমানিক', 'Estimated'), bg: m.fareExact(a.id, b.id) ? C.secondary : C.warnBg, fg: m.fareExact(a.id, b.id) ? C.primary : C.warnFg),
       ]),
       const SizedBox(height: 10),
-      Text(tx('পরের ট্রেন (${a.name} থেকে, আনুমানিক)', 'Next trains (from ${a.name}, estimated)'), style: const TextStyle(fontSize: 13, color: C.mutedFg)),
+      Text(tx('পরের ট্রেন (${a.name} থেকে, আনুমানিক)', 'Next trains (from ${a.name}, estimated)'), style: TextStyle(fontSize: 13, color: C.mutedFg)),
       const SizedBox(height: 4),
       next.isEmpty
           ? Text(tx('আজ আর ট্রেন নেই', 'No more trains today'), style: const TextStyle(fontWeight: FontWeight.w600))
@@ -229,7 +230,7 @@ class StationPage extends StatelessWidget {
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Row(children: [Text(g.name, style: const TextStyle(fontWeight: FontWeight.w600)), const Spacer(), Pill(tx('কমিউনিটি · যাচাই হয়নি', 'Community · not verified'), bg: C.warnBg, fg: C.warnFg)]),
                             Text('${tx('বের হলে', 'Exits to')}: ${g.exitTo}', style: const TextStyle(fontSize: 13.5)),
-                            if (g.landmarks.isNotEmpty) Text(g.landmarks.join(' · '), style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+                            if (g.landmarks.isNotEmpty) Text(g.landmarks.join(' · '), style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
                           ]),
                         ),
                       ),
@@ -242,10 +243,11 @@ class StationPage extends StatelessWidget {
                         contentPadding: EdgeInsets.zero,
                         title: Text(pick(n.nameBn, n.name)),
                         subtitle: Text(tx('${n.kindBn} · ${n.directionBn} দিকে', n.kind)),
-                        trailing: Text(distance(n.distanceM), style: const TextStyle(color: C.mutedFg)),
+                        trailing: Text(distance(n.distanceM), style: TextStyle(color: C.mutedFg)),
                       ),
                   ],
                   SourcesFooter(m.sources, checkedAt: m.checkedAt),
+                  TrustFooter(itemKey: itemKeyOf('metro', s.id), itemType: 'metro-station', itemName: s.name),
                 ]),
               ),
             ]);

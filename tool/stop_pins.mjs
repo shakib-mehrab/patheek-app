@@ -9,6 +9,9 @@ export const PINS = {
   'Hazipara': [23.7550, 90.4200], 'Kadamtali': [23.6880, 90.4370], 'Tejgaon College': [23.7585, 90.3885], 'Khejur Bagan': [23.7600, 90.3840],
   'Palashi': [23.7265, 90.3880], 'TT Para': [23.7220, 90.4300], 'Rupnagar': [23.8230, 90.3540], 'Bangla College': [23.7885, 90.3550],
   'Kawlar': [23.8390, 90.4170],
+  // Second pass (Nominatim, checked against route neighbours):
+  'Pallabi': [23.82464, 90.36759], 'Proshika Moor': [23.80963, 90.36101], 'Jamgora': [23.93727, 90.28574], 'Adamjee School': [23.79447, 90.39412],
+  'Beribadh Tin Rastar Moor': [23.75705, 90.35580], 'Birulia': [23.85181, 90.33880], 'Kuchimura': [23.63571, 90.34411],
 };
 // Real far-away endpoints (ghats, towns) — never treat them as bad geocodes.
 export const FAR_OK = new Set(['Paturia', 'Maowa', 'Barmi', 'Sreepur', 'Konabari', 'Chandra', 'Gazipur Chourasta']);

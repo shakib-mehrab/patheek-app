@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../community/trust.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
@@ -46,7 +47,7 @@ class _LongDistancePageState extends State<LongDistancePage> {
                     Text(tx('অনলাইনে টিকিট', 'Tickets online'), style: Theme.of(context).textTheme.titleMedium),
                     for (final (name, url, note) in booking)
                       ListTile(contentPadding: EdgeInsets.zero, title: Text(name), subtitle: Text(note), trailing: OutlinedButton(onPressed: () => openUrl(url), child: Text(tx('খুলুন', 'Open')))),
-                    Text(tx('ভাড়া ও সময় প্রায়ই বদলায়, তাই পথিক এগুলো নিজে দেখায় না — সরাসরি কোম্পানি বা প্ল্যাটফর্মে মিলিয়ে নিন।', 'Fares and times change often, so Pathik doesn\'t show them itself — check with the company or platform directly.'), style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+                    Text(tx('ভাড়া ও সময় প্রায়ই বদলায়, তাই পথিক এগুলো নিজে দেখায় না — সরাসরি কোম্পানি বা প্ল্যাটফর্মে মিলিয়ে নিন।', 'Fares and times change often, so Pathik doesn\'t show them itself — check with the company or platform directly.'), style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
                   ]),
                 ),
                 const SizedBox(height: 12),
@@ -67,9 +68,12 @@ class _LongDistancePageState extends State<LongDistancePage> {
                     child: AppCard(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(t.title, style: const TextStyle(fontWeight: FontWeight.w600)),
-                        Text([if (t.nameBn != null) t.name, t.operator, dn[t.district ?? '']].whereType<String>().join(' · '), style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+                        Text([if (t.nameBn != null) t.name, t.operator, dn[t.district ?? '']].whereType<String>().join(' · '), style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
                         const SizedBox(height: 6),
-                        MapButtons(t.lat, t.lon),
+                        Row(children: [
+                          Expanded(child: MapButtons(t.lat, t.lon)),
+                          IconButton(tooltip: tx('ভুল জানান', 'Report a mistake'), onPressed: () => showReportSheet(context, itemKey: itemKeyOf('bus-terminal', t.id), itemType: 'bus-terminal', itemName: t.title), icon: Icon(Icons.flag_outlined, color: C.mutedFg, size: 20)),
+                        ]),
                       ]),
                     ),
                   ),

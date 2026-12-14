@@ -1,6 +1,7 @@
 # Builds a signed APK and publishes it as a GitHub Release.
 # Trigger: push a tag like v1.2.0+7  (versionName 1.2.0, versionCode 7 — the code must always go up).
-# The app's in-app updater reads the latest release from this repo and installs pathik.apk.
+# One APK per CPU type (about a third of a universal APK). The app's in-app updater reads the latest
+# release from this repo and installs the APK that matches the phone (lib/update/updater.dart).
 name: Release APK
 
 on:
@@ -59,17 +60,19 @@ jobs:
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - name: Build APK
-        run: flutter build apk --release --build-name=${{ steps.v.outputs.name }} --build-number=${{ steps.v.outputs.code }}
+        run: flutter build apk --release --split-per-abi --build-name=${{ steps.v.outputs.name }} --build-number=${{ steps.v.outputs.code }}
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk pathik.apk
+          # arm64 first: v1.0.0 of the app installs the first .apk it finds, and most phones are arm64.
+          for abi in arm64-v8a armeabi-v7a x86_64; do cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "pathik-$abi.apk"; done
+          FILES="pathik-arm64-v8a.apk pathik-armeabi-v7a.apk pathik-x86_64.apk"
           NOTES="$(git tag -l --format='%(contents)' '${{ steps.v.outputs.tag }}')"
           [ -z "$NOTES" ] && NOTES="Pathik ${{ steps.v.outputs.name }}"
           if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
-            gh release upload "${{ steps.v.outputs.tag }}" pathik.apk --clobber
+            gh release upload "${{ steps.v.outputs.tag }}" $FILES --clobber
           else
-            gh release create "${{ steps.v.outputs.tag }}" pathik.apk --title "পথিক ${{ steps.v.outputs.name }}" --notes "$NOTES" --latest
+            gh release create "${{ steps.v.outputs.tag }}" $FILES --title "পথিক ${{ steps.v.outputs.name }}" --notes "$NOTES" --latest
           fi

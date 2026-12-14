@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart' hide matches;
 import 'package:patheek/core/format.dart';
 import 'package:patheek/core/i18n.dart';
+import 'package:patheek/features/trips.dart';
 import 'package:patheek/update/updater.dart';
 
 void main() {
@@ -16,6 +17,24 @@ void main() {
     expect(Updater.parseTag('v1.2.0+7'), ('1.2.0', 7));
     expect(Updater.parseTag('1.0.0+1'), ('1.0.0', 1));
     expect(Updater.parseTag('v1.2'), null);
+  });
+
+  test('split-APK version codes compare by build number', () {
+    expect(Updater.buildOf('1'), 1); // v1.0.0 universal APK
+    expect(Updater.buildOf('2003'), 3); // arm64-v8a, build 3
+    expect(Updater.buildOf('1003'), 3); // armeabi-v7a, build 3
+  });
+
+  test('trip cost split settles with the fewest payments', () {
+    final t = Trip.fromDoc('x', {
+      'members': ['A', 'B', 'C'],
+      'expenses': [
+        {'id': '1', 'description': 'bus', 'amount': 300, 'paidBy': 'A'},
+        {'id': '2', 'description': 'food', 'amount': 0, 'paidBy': 'B'},
+      ],
+    });
+    expect(t.balances(), {'A': 200.0, 'B': -100.0, 'C': -100.0});
+    expect(t.settle(), [('B', 'A', 100.0), ('C', 'A', 100.0)]);
   });
 
   test('forgiving search', () {

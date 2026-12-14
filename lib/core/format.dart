@@ -123,3 +123,9 @@ bool? openNow(String? rule, [DateTime? now]) {
     return null;
   }
 }
+
+const _monthsBn = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+const _monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/// "১২ মার্চ ২০২৬" / "12 Mar 2026".
+String shortDate(DateTime d) => I18n.isEn ? '${d.day} ${_monthsEn[d.month - 1]} ${d.year}' : '${bn(d.day)} ${_monthsBn[d.month - 1]} ${bn(d.year)}';

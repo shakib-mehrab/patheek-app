@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../community/trust.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
@@ -45,7 +46,7 @@ class _ExplorePageState extends State<ExplorePage> {
                     ]),
                   ),
                   const SizedBox(height: 8),
-                  AppCard(onTap: () => context.push('/famous'), color: C.secondary, borderColor: C.secondary, child: Row(children: [const Icon(Icons.card_giftcard, color: C.primary), const SizedBox(width: 10), Expanded(child: Text(tx('জেলার বিখ্যাত পণ্য (জিআই)', 'Famous district products (GI)'), style: const TextStyle(fontWeight: FontWeight.w600))), const Icon(Icons.chevron_right)])),
+                  AppCard(onTap: () => context.push('/famous'), color: C.secondary, borderColor: C.secondary, child: Row(children: [Icon(Icons.card_giftcard, color: C.primary), const SizedBox(width: 10), Expanded(child: Text(tx('জেলার বিখ্যাত পণ্য (জিআই)', 'Famous district products (GI)'), style: const TextStyle(fontWeight: FontWeight.w600))), const Icon(Icons.chevron_right)])),
                   if (placeHits.isNotEmpty) ...[
                     SectionTitle(tx('জায়গা', 'Places')),
                     for (final p in placeHits) ListTile(contentPadding: EdgeInsets.zero, title: Text(p.name), subtitle: Text(p.categoryName), onTap: () => context.push('/place/${p.id}')),
@@ -64,7 +65,7 @@ class _ExplorePageState extends State<ExplorePage> {
                           onTap: () => context.push('/district/${x.id}'),
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                             Text(x.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15.5)),
-                            Text('${bn(x.placeCount)} ${tx('টি জায়গা', 'places')}', style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+                            Text('${bn(x.placeCount)} ${tx('টি জায়গা', 'places')}', style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
                           ]),
                         ),
                     ],
@@ -110,12 +111,12 @@ class DistrictPage extends StatelessWidget {
                         padding: const EdgeInsets.all(10),
                         onTap: () => context.push('/place/${p.id}'),
                         child: Row(children: [
-                          if (p.image != null) NetImage(p.image!.replaceAll('width=800', 'width=240'), width: 72, height: 72, radius: BorderRadius.circular(12)) else Container(width: 72, height: 72, decoration: BoxDecoration(color: C.muted, borderRadius: BorderRadius.circular(12)), child: const Icon(Icons.landscape, color: C.mutedFg)),
+                          if (p.image != null) NetImage(p.image!.replaceAll('width=800', 'width=240'), width: 72, height: 72, radius: BorderRadius.circular(12)) else Container(width: 72, height: 72, decoration: BoxDecoration(color: C.muted, borderRadius: BorderRadius.circular(12)), child: Icon(Icons.landscape, color: C.mutedFg)),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Text(p.name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                              Text(p.categoryName, style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+                              Text(p.categoryName, style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
                               if (p.shortDescription != null) Text(p.shortDescription!, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5)),
                             ]),
                           ),
@@ -161,6 +162,7 @@ class PlacePage extends StatelessWidget {
                   const SizedBox(height: 8),
                   OutlinedButton(onPressed: () => context.push('/district/${p.district}'), child: Text('${dn[p.district] ?? ''} ${tx('জেলার আরও জায়গা', '— more places in the district')}')),
                   SourcesFooter(p.sources),
+                  TrustFooter(itemKey: itemKeyOf('place', p.id), itemType: 'place', itemName: p.name),
                 ]),
               ),
             ]);
@@ -201,7 +203,7 @@ class _FamousPageState extends State<FamousPage> {
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(f.nameBn, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15.5)),
-                            Text('${f.typeBn} · ${f.nationwide ? tx('সারাদেশ', 'Nationwide') : f.districts.map((x) => dn[x] ?? x).join(', ')}', style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+                            Text('${f.typeBn} · ${f.nationwide ? tx('সারাদেশ', 'Nationwide') : f.districts.map((x) => dn[x] ?? x).join(', ')}', style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
                             if (f.summary != null) Text(f.summary!, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13)),
                           ]),
                         ),

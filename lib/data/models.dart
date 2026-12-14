@@ -81,7 +81,16 @@ class Train {
   String get toName => pick(toBn, to);
 }
 
+const _kindNames = {
+  'restaurant': ('রেস্টুরেন্ট', 'Restaurant'), 'fast_food': ('ফাস্ট ফুড', 'Fast food'), 'cafe': ('ক্যাফে', 'Café'),
+  'hotel': ('হোটেল', 'Hotel'), 'guest_house': ('গেস্টহাউস', 'Guesthouse'), 'hostel': ('হোস্টেল', 'Hostel'), 'motel': ('মোটেল', 'Motel'),
+  'bazaar': ('বাজার', 'Market'), 'mall': ('শপিং মল', 'Shopping mall'),
+};
+
 class Poi {
+  /// OpenStreetMap type ("fast_food") as a readable label in the current language.
+  String? get kindName => kind == null ? null : (_kindNames[kind] == null ? kind!.replaceAll('_', ' ') : tx(_kindNames[kind]!.$1, _kindNames[kind]!.$2));
+
   final String id, name;
   final String? nameBn, district, address, phone, website, openingHours, kind, operator, photo;
   final double lat, lon;

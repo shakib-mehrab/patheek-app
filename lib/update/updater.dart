@@ -14,6 +14,8 @@ import 'package:ota_update/ota_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:device_info_plus/device_info_plus.dart';
+
 import '../core/i18n.dart';
 
 const repo = 'shakib-mehrab/patheek-app';
@@ -39,15 +41,34 @@ class Updater {
     if (res.statusCode != 200) return null;
     final j = jsonDecode(res.body) as Map;
     final v = parseTag(j['tag_name'] ?? '');
-    final apk = ((j['assets'] as List?) ?? []).cast<Map>().where((a) => (a['name'] as String).endsWith('.apk')).firstOrNull;
+    final apks = ((j['assets'] as List?) ?? []).cast<Map>().where((a) => (a['name'] as String).endsWith('.apk')).toList();
+    final apk = await pickApk(apks.map((a) => a['name'] as String).toList()).then((n) => apks.where((a) => a['name'] == n).firstOrNull);
     if (v == null || apk == null) return null;
     return Release(j['tag_name'], j['name'] ?? j['tag_name'], j['body'] ?? '', apk['browser_download_url'], v.$1, v.$2);
   }
 
+  /// Releases carry one APK per CPU type (pathik-arm64-v8a.apk, …); take the best match for this phone,
+  /// falling back to a universal pathik.apk or whatever is there.
+  static Future<String?> pickApk(List<String> names) async {
+    if (names.isEmpty) return null;
+    var abis = <String>[];
+    if (supported) {
+      try { abis = (await DeviceInfoPlugin().androidInfo).supportedAbis; } catch (_) {}
+    }
+    for (final abi in abis) {
+      final n = 'pathik-$abi.apk';
+      if (names.contains(n)) return n;
+    }
+    return names.contains('pathik.apk') ? 'pathik.apk' : names.first;
+  }
+
+  /// Split APKs get versionCode = 1000 × CPU type + build (arm64 build 3 → 2003), so compare the build part.
+  static int buildOf(String versionCode) => (int.tryParse(versionCode) ?? 0) % 1000;
+
   static Future<Release?> newer() async {
     final info = await PackageInfo.fromPlatform();
     final r = await latest();
-    final mine = int.tryParse(info.buildNumber) ?? 0;
+    final mine = buildOf(info.buildNumber);
     return (r != null && r.build > mine) ? r : null;
   }
 

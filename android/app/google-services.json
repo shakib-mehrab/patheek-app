@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "818804528246",
+    "project_id": "pathik-db6ee",
+    "storage_bucket": "pathik-db6ee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:818804528246:android:2824eabd6bf72fb152fb57",
+        "android_client_info": {
+          "package_name": "com.shakibmehrab.patheek"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "818804528246-cimnrjjbm2duppg0dlah5125mmf6l5j4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shakibmehrab.patheek",
+            "certificate_hash": "88d13cc1a1db3c4d33daf73f8c1cbcfc3e9c6fd7"
+          }
+        },
+        {
+          "client_id": "818804528246-g0i5lh62toi74es4ddualvbl1a0rcj74.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAjPbTy92HDgi9eQt9lqv2XJXcq-fh0_20"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "818804528246-g0i5lh62toi74es4ddualvbl1a0rcj74.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

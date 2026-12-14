@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../community/trust.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
@@ -45,7 +46,7 @@ class _TrainPageState extends State<TrainPage> {
                     FilterChip(label: Text(tx('আজ বন্ধগুলো লুকান', 'Hide off today')), selected: hideOffToday, onSelected: (v) => setState(() => hideOffToday = v)),
                   ]),
                   const SizedBox(height: 8),
-                  Text('${bn(list.length)} ${tx('টি ট্রেন', 'trains')}', style: const TextStyle(color: C.mutedFg, fontSize: 13)),
+                  Text('${bn(list.length)} ${tx('টি ট্রেন', 'trains')}', style: TextStyle(color: C.mutedFg, fontSize: 13)),
                   const SizedBox(height: 4),
                 ]),
               ),
@@ -80,12 +81,12 @@ class _TrainCard extends StatelessWidget {
         ]),
         const SizedBox(height: 6),
         Row(children: [
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(time12(t.departure), style: const TextStyle(fontWeight: FontWeight.w600)), Text(t.fromName, style: const TextStyle(fontSize: 13, color: C.mutedFg))])),
-          Column(children: [const Icon(Icons.arrow_forward, size: 16, color: C.mutedFg), Text(duration(t.durationMinutes), style: const TextStyle(fontSize: 11.5, color: C.mutedFg))]),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Text(time12(t.arrival), style: const TextStyle(fontWeight: FontWeight.w600)), Text(t.toName, style: const TextStyle(fontSize: 13, color: C.mutedFg))])),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(time12(t.departure), style: const TextStyle(fontWeight: FontWeight.w600)), Text(t.fromName, style: TextStyle(fontSize: 13, color: C.mutedFg))])),
+          Column(children: [Icon(Icons.arrow_forward, size: 16, color: C.mutedFg), Text(duration(t.durationMinutes), style: TextStyle(fontSize: 11.5, color: C.mutedFg))]),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [Text(time12(t.arrival), style: const TextStyle(fontWeight: FontWeight.w600)), Text(t.toName, style: TextStyle(fontSize: 13, color: C.mutedFg))])),
         ]),
         if (p != null) Padding(padding: const EdgeInsets.only(top: 8), child: LinearProgressIndicator(value: p, minHeight: 4, borderRadius: BorderRadius.circular(2), color: C.destructive, backgroundColor: C.muted)),
-        if (t.offDay != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('${tx('সাপ্তাহিক বন্ধ', 'Weekly off')}: ${dayName(t.offDay!)}', style: const TextStyle(fontSize: 12.5, color: C.mutedFg))),
+        if (t.offDay != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('${tx('সাপ্তাহিক বন্ধ', 'Weekly off')}: ${dayName(t.offDay!)}', style: TextStyle(fontSize: 12.5, color: C.mutedFg))),
       ]),
     );
   }
@@ -110,7 +111,7 @@ class TrainDetailPage extends StatelessWidget {
               SliverPadding(
                 padding: const EdgeInsets.all(16),
                 sliver: SliverList.list(children: [
-                  if (t.image != null) ...[NetImage(t.image!, height: 180, width: double.infinity), if (t.imageCredit != null) Text(t.imageCredit!, style: const TextStyle(fontSize: 11, color: C.mutedFg)), const SizedBox(height: 12)],
+                  if (t.image != null) ...[NetImage(t.image!, height: 180, width: double.infinity), if (t.imageCredit != null) Text(t.imageCredit!, style: TextStyle(fontSize: 11, color: C.mutedFg)), const SizedBox(height: 12)],
                   AppCard(
                     child: Column(children: [
                       _row(tx('ছাড়ে', 'Departs'), '${time12(t.departure)} · ${t.fromName}'),
@@ -123,8 +124,9 @@ class TrainDetailPage extends StatelessWidget {
                   const SizedBox(height: 12),
                   FilledButton.icon(onPressed: () => openUrl(t.bookUrl), icon: const Icon(Icons.confirmation_number_outlined), label: Text(tx('অনলাইনে টিকিট কাটুন', 'Buy tickets online'))),
                   const SizedBox(height: 8),
-                  Text(tx('সময় মাঝে মাঝে বদলায় — যাত্রার আগে রেলওয়ের সাইটে মিলিয়ে নিন।', 'Times change sometimes — check the railway site before you travel.'), style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+                  Text(tx('সময় মাঝে মাঝে বদলায় — যাত্রার আগে রেলওয়ের সাইটে মিলিয়ে নিন।', 'Times change sometimes — check the railway site before you travel.'), style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
                   SourcesFooter(t.sources, checkedAt: t.checkedAt),
+                  TrustFooter(itemKey: itemKeyOf('train', t.id), itemType: 'train', itemName: t.title),
                 ]),
               ),
             ]);
@@ -134,6 +136,6 @@ class TrainDetailPage extends StatelessWidget {
 
   Widget _row(String k, String v) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [SizedBox(width: 110, child: Text(k, style: const TextStyle(color: C.mutedFg))), Expanded(child: Text(v, style: const TextStyle(fontWeight: FontWeight.w500)))]),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [SizedBox(width: 110, child: Text(k, style: TextStyle(color: C.mutedFg))), Expanded(child: Text(v, style: const TextStyle(fontWeight: FontWeight.w500)))]),
       );
 }

@@ -14,7 +14,7 @@ Widget _li(String bold, String rest, [String? url]) => Padding(
           const TextSpan(text: '• '),
           TextSpan(text: bold, style: const TextStyle(fontWeight: FontWeight.w700)),
           TextSpan(text: ' — $rest'),
-          if (url != null) const TextSpan(text: ' ↗', style: TextStyle(color: C.primary)),
+          if (url != null) TextSpan(text: ' ↗', style: TextStyle(color: C.primary)),
         ]), style: const TextStyle(fontSize: 14.5, height: 1.55)),
       ),
     );
@@ -47,6 +47,37 @@ class SourcesPage extends StatelessWidget {
           _li(tx('রেস্টুরেন্ট, থাকা, বাজার, বাস টার্মিনাল, ম্যাপ', 'Restaurants, stays, markets, bus terminals, maps'), tx('© OpenStreetMap contributors, ODbL 1.0।', '© OpenStreetMap contributors, ODbL 1.0.'), 'https://www.openstreetmap.org/copyright'),
           _li(tx('জিআই পণ্য', 'GI products'), tx('DPDT-এর নিবন্ধন, বাংলা Wikipedia-র তালিকা অনুযায়ী (CC BY-SA 4.0)।', 'DPDT registrations, as listed on Bangla Wikipedia (CC BY-SA 4.0).'), 'http://www.dpdt.gov.bd/'),
           _li(tx('ভ্রমণ গাইডের লিংক', 'Travel guide links'), tx('Unseen Bangladesh (শুধু লিংক; বিষয়বস্তু তাদের)।', 'Unseen Bangladesh (links only; the content is theirs).'), 'https://unseenbangladesh.com'),
+        ],
+      );
+}
+
+class PrivacyPage extends StatelessWidget {
+  const PrivacyPage({super.key});
+  @override
+  Widget build(BuildContext context) => PageScaffold(
+        header: PageHeader(title: tx('প্রাইভেসি নীতি', 'Privacy policy'), subtitle: tx('সর্বশেষ হালনাগাদ: ১৪ ডিসেম্বর ২০২৬', 'Last updated: 14 December 2026'), icon: Icons.lock_outline),
+        children: [
+          _p(tx('পথিক অ্যাপ আর ওয়েবসাইট একই অ্যাকাউন্ট ও ডেটাবেস (Firebase) ব্যবহার করে। এই নীতি দুটোর জন্যই।', 'The Pathik app and website share one account system and database (Firebase). This policy covers both.')),
+          _h(tx('কী তথ্য রাখি', 'What we keep')),
+          _p('• ${tx('লগইন করলে: নাম, ইমেইল, প্রোফাইল ছবি (Google/ইমেইল লগইন, Firebase Authentication)। ইমেইল শুধু আপনি ও অ্যাডমিন দেখতে পারেন; কখনো পাবলিক করা হয় না।', 'If you log in: name, email and profile photo (Google/email login via Firebase Authentication). Only you and admins can see your email; it is never made public.')}'),
+          _p('• ${tx('আপনার জমা দেওয়া রিভিউ, ভোট, রিপোর্ট ও গাইড — প্রকাশিত হলে আপনার ডিসপ্লে নাম সহ দেখা যাবে।', 'Reviews, votes, reports and guides you submit — once published they show with your display name.')}'),
+          _p('• ${tx('ট্রিপ প্ল্যানারের তথ্য প্রাইভেট; “লিংক দিয়ে দেখা যাবে” চালু করলে শুধু লিংক যার কাছে আছে সে দেখতে পারবে।', 'Trip planner data is private; if you turn on link sharing, only people with the link can view it.')}'),
+          _h(tx('ফোনেই থাকে', 'Stays on your phone')),
+          _p('• ${tx('“কাছে”/“আমার কাছের স্টপেজ” ফিচারে লোকেশন শুধু ফোনে হিসাব হয়, কোথাও পাঠানো হয় না।', '“Near me” and “stops near me” work out distances on your phone; your location is never sent anywhere.')}'),
+          _p('• ${tx('সেভ করা জিনিস, সাম্প্রতিক বাস খোঁজা, ভাষা আর থিম ফোনেই থাকে।', 'Saved items, recent bus searches, language and theme stay on your phone.')}'),
+          _h(tx('অ্যাপ যেসব সার্ভারে যোগাযোগ করে', 'Servers the app talks to')),
+          _p('• ${tx('pathik-db6ee.web.app — দিনে একবার নতুন ডেটা আনতে।', 'pathik-db6ee.web.app — to fetch fresh data once a day.')}'),
+          _p('• ${tx('Firebase (Google) — লগইন, রিভিউ, ভোট, রিপোর্ট, ট্রিপ।', 'Firebase (Google) — login, reviews, votes, reports and trips.')}'),
+          _p('• ${tx('GitHub — নতুন ভার্সন আছে কি না দেখতে আর আপডেট নামাতে। কোনো ব্যক্তিগত তথ্য পাঠানো হয় না।', 'GitHub — to check for and download new versions. No personal data is sent.')}'),
+          _p('• ${tx('OpenStreetMap — ম্যাপের টাইল দেখাতে। তারা আপনার IP ঠিকানা আর কোন এলাকার ম্যাপ দেখছেন তা দেখতে পায়।', 'OpenStreetMap — to show map tiles. They can see your IP address and which map area you look at.')}'),
+          _p('• ${tx('Wikimedia Commons — জায়গার ছবি দেখাতে।', 'Wikimedia Commons — to show place photos.')}'),
+          _h(tx('যা করি না', 'What we don\'t do')),
+          _p('• ${tx('তথ্য বিক্রি করি না, বিজ্ঞাপনদাতার সাথে শেয়ার করি না, অ্যাপে কোনো বিজ্ঞাপন বা ট্র্যাকার নেই।', 'We don\'t sell data or share it with advertisers, and the app has no ads or trackers.')}'),
+          _h(tx('মুছে ফেলা', 'Deleting')),
+          _p(tx('অ্যাকাউন্ট ও তথ্য মুছতে “আমি” পাতায় “অ্যাকাউন্ট মুছতে অনুরোধ” চাপুন; ৩০ দিনের মধ্যে মুছে ফেলা হবে।', 'To delete your account and data, tap “Request account deletion” on the Me page; it will be deleted within 30 days.')),
+          _h(tx('ব্যবহারের শর্ত', 'Terms of use')),
+          _p('• ${tx('ভাড়া, সময়সূচি ও অন্যান্য তথ্য বদলাতে পারে। যাত্রার আগে অফিসিয়াল উৎসে মিলিয়ে নিন।', 'Fares, schedules and other details can change. Check official sources before you travel.')}'),
+          _p('• ${tx('ভুয়া রিভিউ, স্প্যাম, পয়েন্ট জালিয়াতি বা আপত্তিকর কনটেন্ট পেলে অ্যাকাউন্ট বন্ধ ও পয়েন্ট বাতিল হবে।', 'Fake reviews, spam, points fraud or offensive content will get an account closed and its points removed.')}'),
         ],
       );
 }

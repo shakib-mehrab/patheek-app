@@ -33,12 +33,12 @@ class TransportPage extends StatelessWidget {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(title, style: Theme.of(context).textTheme.titleMedium),
-                    Text(sub, style: const TextStyle(fontSize: 13, color: C.mutedFg)),
+                    Text(sub, style: TextStyle(fontSize: 13, color: C.mutedFg)),
                     const SizedBox(height: 6),
                     Pill(badge),
                   ]),
                 ),
-                const Icon(Icons.chevron_right, color: C.mutedFg),
+                Icon(Icons.chevron_right, color: C.mutedFg),
               ]),
             ),
           ),
@@ -52,7 +52,7 @@ class TransportPage extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 onTap: () => context.push('/metro'),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Padding(padding: const EdgeInsets.fromLTRB(14, 14, 14, 0), child: Row(children: [Text(tx('MRT-6 এখন', 'MRT-6 now'), style: Theme.of(context).textTheme.titleMedium), const Spacer(), Text(tx('সময়সূচি অনুযায়ী', 'By the timetable'), style: const TextStyle(fontSize: 12, color: C.mutedFg))])),
+                  Padding(padding: const EdgeInsets.fromLTRB(14, 14, 14, 0), child: Row(children: [Text(tx('MRT-6 এখন', 'MRT-6 now'), style: Theme.of(context).textTheme.titleMedium), const Spacer(), Text(tx('সময়সূচি অনুযায়ী', 'By the timetable'), style: TextStyle(fontSize: 12, color: C.mutedFg))])),
                   MetroLineStrip(data: d[0] as dynamic),
                 ]),
               ),

@@ -13,6 +13,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models.dart';
+import 'overlay.dart';
 
 const webBase = 'https://pathik-db6ee.web.app/data';
 
@@ -20,10 +21,16 @@ class Repo {
   static final Map<String, Future<dynamic>> _raw = {};
   static final Map<String, Future<Object>> _typed = {};
 
-  static Future<dynamic> raw(String name) => _raw[name] ??= _load(name).catchError((e) {
+  static Future<dynamic> raw(String name) => _raw[name] ??= _withOverlays(name).catchError((e) {
         _raw.remove(name);
         throw e;
       });
+
+  static Future<dynamic> _withOverlays(String name) async {
+    if (!overlaid.contains(name)) return _load(name);
+    final r = await Future.wait([_load(name), fetchOverlays(name)]);
+    return applyToDataset(name, r[0], r[1] as List<Map>);
+  }
 
   static Future<T> _t<T extends Object>(String name, T Function(dynamic) parse) =>
       (_typed[name] ??= raw(name).then((j) => compute(_parseWrap, _ParseJob(j, parse)))).then((v) => v as T);

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/i18n.dart';
+import '../features/account.dart';
 import '../features/directory.dart';
 import '../features/explore.dart';
 import '../features/home.dart';
@@ -15,6 +16,7 @@ import '../features/saved_page.dart';
 import '../features/search.dart';
 import '../features/train.dart';
 import '../features/transport.dart';
+import '../features/trips.dart';
 
 final rootKey = GlobalKey<NavigatorState>();
 
@@ -49,6 +51,12 @@ final router = GoRouter(
     GoRoute(parentNavigatorKey: rootKey, path: '/markets', builder: (_, _) => const DirectoryPage(kind: DirKind.market)),
     GoRoute(parentNavigatorKey: rootKey, path: '/search', builder: (_, s) => SearchPage(q: s.uri.queryParameters['q'] ?? '')),
     GoRoute(parentNavigatorKey: rootKey, path: '/about', builder: (_, _) => const AboutPage()),
+    GoRoute(parentNavigatorKey: rootKey, path: '/privacy', builder: (_, _) => const PrivacyPage()),
+    GoRoute(parentNavigatorKey: rootKey, path: '/login', builder: (_, _) => const LoginPage()),
+    GoRoute(parentNavigatorKey: rootKey, path: '/leaderboard', builder: (_, _) => const LeaderboardPage()),
+    GoRoute(parentNavigatorKey: rootKey, path: '/contributions', builder: (_, _) => const MyContributionsPage()),
+    GoRoute(parentNavigatorKey: rootKey, path: '/trips', builder: (_, _) => const TripsPage()),
+    GoRoute(parentNavigatorKey: rootKey, path: '/trips/:id', builder: (_, s) => TripPage(id: s.pathParameters['id']!)),
     GoRoute(parentNavigatorKey: rootKey, path: '/sources', builder: (_, _) => const SourcesPage()),
   ],
 );

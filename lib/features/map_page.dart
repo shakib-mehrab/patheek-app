@@ -50,7 +50,7 @@ class _MapPageState extends State<MapPage> {
                 mapController: _ctl,
                 options: MapOptions(initialCenter: const LatLng(23.78, 90.40), initialZoom: 12, onTap: (_, _) => setState(() => picked = null)),
                 children: [
-                  TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'com.shakibmehrab.patheek'),
+                  const AppTiles(),
                   if (layers.contains(Layer.metro)) PolylineLayer(polylines: [Polyline(points: [for (final s in ops) LatLng(s.lat, s.lon)], strokeWidth: 5, color: C.transport)]),
                   MarkerLayer(markers: [
                     if (layers.contains(Layer.places))
@@ -92,7 +92,7 @@ class _MapPageState extends State<MapPage> {
                   child: AppCard(
                     onTap: picked!.$3,
                     child: Row(children: [
-                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(picked!.$1, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)), Text(picked!.$2, style: const TextStyle(fontSize: 13, color: C.mutedFg))])),
+                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(picked!.$1, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)), Text(picked!.$2, style: TextStyle(fontSize: 13, color: C.mutedFg))])),
                       const Icon(Icons.chevron_right),
                     ]),
                   ),

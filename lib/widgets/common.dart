@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter_map/flutter_map.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -85,15 +86,17 @@ class SearchBox extends StatelessWidget {
         onChanged: onChanged,
         onSubmitted: onSubmitted,
         textInputAction: TextInputAction.search,
-        decoration: InputDecoration(hintText: hint, prefixIcon: const Icon(Icons.search, color: C.mutedFg)),
+        decoration: InputDecoration(hintText: hint, prefixIcon: Icon(Icons.search, color: C.mutedFg)),
       );
 }
 
 class Pill extends StatelessWidget {
   final String text;
-  final Color bg, fg;
+  final Color? _bg, _fg;
   final IconData? icon;
-  const Pill(this.text, {super.key, this.bg = C.muted, this.fg = C.foreground, this.icon});
+  const Pill(this.text, {super.key, this._bg, this._fg, this.icon});
+  Color get bg => _bg ?? C.muted;
+  Color get fg => _fg ?? C.foreground;
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -131,7 +134,7 @@ class Empty extends StatelessWidget {
   final String text;
   const Empty(this.text, {super.key});
   @override
-  Widget build(BuildContext context) => Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(text, textAlign: TextAlign.center, style: const TextStyle(color: C.mutedFg))));
+  Widget build(BuildContext context) => Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(text, textAlign: TextAlign.center, style: TextStyle(color: C.mutedFg))));
 }
 
 class ErrorNote extends StatelessWidget {
@@ -175,10 +178,10 @@ class SourcesFooter extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        Text(tx('উৎস:', 'Source:'), style: const TextStyle(fontSize: 12, color: C.mutedFg)),
+        Text(tx('উৎস:', 'Source:'), style: TextStyle(fontSize: 12, color: C.mutedFg)),
         for (final s in sources)
-          InkWell(onTap: s.url.isEmpty ? null : () => openUrl(s.url), child: Text(s.name, style: const TextStyle(fontSize: 12, color: C.primary, decoration: TextDecoration.underline))),
-        if (checkedAt != null && checkedAt!.isNotEmpty) Text('· ${tx('যাচাই', 'checked')} ${bn(checkedAt!)}', style: const TextStyle(fontSize: 12, color: C.mutedFg)),
+          InkWell(onTap: s.url.isEmpty ? null : () => openUrl(s.url), child: Text(s.name, style: TextStyle(fontSize: 12, color: C.primary, decoration: TextDecoration.underline))),
+        if (checkedAt != null && checkedAt!.isNotEmpty) Text('· ${tx('যাচাই', 'checked')} ${bn(checkedAt!)}', style: TextStyle(fontSize: 12, color: C.mutedFg)),
       ]),
     );
   }
@@ -203,7 +206,7 @@ class NetImage extends StatelessWidget {
   Widget build(BuildContext context) => ClipRRect(
         borderRadius: radius,
         child: Image.network(url, height: height, width: width, fit: BoxFit.cover, headers: kIsWeb ? null : const {'User-Agent': 'PathikApp/1.0 (https://pathik-db6ee.web.app)'}, webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
-            errorBuilder: (_, _, _) => Container(height: height, width: width, color: C.muted, child: const Icon(Icons.image_not_supported_outlined, color: C.mutedFg)),
+            errorBuilder: (_, _, _) => Container(height: height, width: width, color: C.muted, child: Icon(Icons.image_not_supported_outlined, color: C.mutedFg)),
             loadingBuilder: (c, w, p) => p == null ? w : Container(height: height, width: width, color: C.muted)),
       );
 }
@@ -219,4 +222,22 @@ class OsmCredit extends StatelessWidget {
           child: Container(color: Colors.white.withValues(alpha: 0.85), padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), child: const Text('© OpenStreetMap contributors', style: TextStyle(fontSize: 10.5))),
         ),
       );
+}
+
+/// Map tiles. OpenStreetMap's free servers by default (fine for a small app); for many users build with
+/// --dart-define=TILE_URL=https://…/{z}/{x}/{y}.png (MapTiler, Stadia, …). Dimmed in dark mode.
+const tileUrl = String.fromEnvironment('TILE_URL', defaultValue: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+
+class AppTiles extends StatelessWidget {
+  const AppTiles({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final layer = TileLayer(urlTemplate: tileUrl, userAgentPackageName: 'com.shakibmehrab.patheek');
+    if (Theme.of(context).brightness != Brightness.dark) return layer;
+    return ColorFiltered(
+      // invert + hue-rotate keeps roads readable at night without a separate dark tile set
+      colorFilter: const ColorFilter.matrix([-0.75, 0, 0, 0, 205, 0, -0.75, 0, 0, 205, 0, 0, -0.75, 0, 205, 0, 0, 0, 1, 0]),
+      child: layer,
+    );
+  }
 }

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../community/trust.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
@@ -85,7 +86,7 @@ class _LocalBusPageState extends State<LocalBusPage> with SingleTickerProviderSt
                           _Field(icon: Icons.place, label: tx('কোথায়', 'To'), value: to == null ? null : r.stop(to!).name, onTap: () => _pick(r, false)),
                         ]),
                       ),
-                      IconButton(tooltip: tx('অদলবদল', 'Swap'), onPressed: () => setState(() { final x = from; from = to; to = x; }), icon: const Icon(Icons.swap_vert, color: C.primary)),
+                      IconButton(tooltip: tx('অদলবদল', 'Swap'), onPressed: () => setState(() { final x = from; from = to; to = x; }), icon: Icon(Icons.swap_vert, color: C.primary)),
                     ]),
                   ),
                   const SizedBox(height: 10),
@@ -113,7 +114,7 @@ class _LocalBusPageState extends State<LocalBusPage> with SingleTickerProviderSt
         .toList();
     return [
       if (recent.isNotEmpty) ...[
-        Text(tx('সাম্প্রতিক', 'Recent'), style: const TextStyle(color: C.mutedFg, fontSize: 13)),
+        Text(tx('সাম্প্রতিক', 'Recent'), style: TextStyle(color: C.mutedFg, fontSize: 13)),
         const SizedBox(height: 4),
         Wrap(spacing: 8, runSpacing: 4, children: [
           for (final (a, b) in recent)
@@ -121,7 +122,7 @@ class _LocalBusPageState extends State<LocalBusPage> with SingleTickerProviderSt
         ]),
         const SizedBox(height: 10),
       ],
-      Text(tx('যেমন', 'For example'), style: const TextStyle(color: C.mutedFg, fontSize: 13)),
+      Text(tx('যেমন', 'For example'), style: TextStyle(color: C.mutedFg, fontSize: 13)),
       const SizedBox(height: 4),
       Wrap(spacing: 8, runSpacing: 4, children: [
         for (final (a, b) in examples) ActionChip(label: Text('${r.stop(a).name} → ${r.stop(b).name}'), onPressed: () { setState(() { from = a; to = b; }); _remember(); }),
@@ -134,12 +135,19 @@ class _LocalBusPageState extends State<LocalBusPage> with SingleTickerProviderSt
         borderColor: C.warnBorder,
         child: Text(
           tx('রুট, স্টপেজ আর সময় বদলায়, আর বাস সবসময় তালিকার প্রতিটি স্টপেজে থামে না। উঠার আগে কন্ডাক্টরকে জিজ্ঞেস করে নিন।', 'Routes, stops and times change, and buses don\'t always stop at every listed stop. Ask the conductor before you get on.'),
-          style: const TextStyle(fontSize: 13.5, color: C.warnFg),
+          style: TextStyle(fontSize: 13.5, color: C.warnFg),
         ),
       ),
       const SizedBox(height: 8),
-      Text('${bn(r.data.buses.length)} ${tx('টি বাস', 'buses')} · ${bn(r.data.stops.length)} ${tx('টি স্টপেজ', 'stops')}', style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+      Text('${bn(r.data.buses.length)} ${tx('টি বাস', 'buses')} · ${bn(r.data.stops.length)} ${tx('টি স্টপেজ', 'stops')}', style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
       SourcesFooter(r.data.sources, checkedAt: r.data.checkedAt),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(
+        onPressed: () => showReportSheet(context, itemKey: itemKeyOf('local-bus', 'new-route'), itemType: 'local-bus', itemName: tx('নতুন বাস / রুট', 'New bus / route'), kind: 'suggestion',
+            hint: tx('বাসের নাম, কোথা থেকে কোথায়, কোন কোন স্টপেজ দিয়ে যায়, ভাড়া কত', 'Bus name, from where to where, which stops it passes, and the fare')),
+        icon: const Icon(Icons.add_road),
+        label: Text(tx('কোনো বাস/রুট নেই? জানান', 'Missing a bus or route? Tell us')),
+      ),
     ];
   }
 
@@ -157,23 +165,23 @@ class _LocalBusPageState extends State<LocalBusPage> with SingleTickerProviderSt
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${a.name} → ${b.name}', style: const TextStyle(fontWeight: FontWeight.w600, color: C.secondaryFg)),
+                Text('${a.name} → ${b.name}', style: TextStyle(fontWeight: FontWeight.w600, color: C.secondaryFg)),
                 const SizedBox(height: 2),
                 Text(
                   res.direct.isNotEmpty
                       ? tx('${bn(res.direct.length)}টি বাস সরাসরি যায় · প্রায় ${km(best.rideKm)}', '${res.direct.length} buses go direct · about ${km(best.rideKm)}')
                       : tx('সরাসরি বাস নেই — একবার বদলে যেতে হবে', 'No direct bus — you\'ll need one change'),
-                  style: const TextStyle(fontSize: 13, color: C.secondaryFg),
+                  style: TextStyle(fontSize: 13, color: C.secondaryFg),
                 ),
               ]),
             ),
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Text(taka(best.fare), style: const TextStyle(fontFamily: display, fontSize: 32, fontWeight: FontWeight.w700, color: C.primary, height: 1.1)),
-              Text(tx('আনুমানিক ভাড়া', 'estimated fare'), style: const TextStyle(fontSize: 11.5, color: C.secondaryFg)),
+              Text(taka(best.fare), style: TextStyle(fontFamily: display, fontSize: 32, fontWeight: FontWeight.w700, color: C.primary, height: 1.1)),
+              Text(tx('আনুমানিক ভাড়া', 'estimated fare'), style: TextStyle(fontSize: 11.5, color: C.secondaryFg)),
             ]),
           ]),
         ),
-      if (best == null) Padding(padding: const EdgeInsets.only(top: 8), child: Text('${tx('সোজা দূরত্ব হিসাবে বিআরটিএ হারে ভাড়া হতো প্রায়', 'At the BRTA rate, the straight-line distance would cost about')} ${taka(r.fareFor(crow))}', style: const TextStyle(fontSize: 13, color: C.mutedFg))),
+      if (best == null) Padding(padding: const EdgeInsets.only(top: 8), child: Text('${tx('সোজা দূরত্ব হিসাবে বিআরটিএ হারে ভাড়া হতো প্রায়', 'At the BRTA rate, the straight-line distance would cost about')} ${taka(r.fareFor(crow))}', style: TextStyle(fontSize: 13, color: C.mutedFg))),
       const SizedBox(height: 4),
       Row(children: [
         TextButton.icon(onPressed: () => setState(() { from = null; to = null; }), icon: const Icon(Icons.close, size: 16), label: Text(tx('নতুন খোঁজ', 'New search'))),
@@ -220,7 +228,7 @@ class _Field extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(label, style: const TextStyle(fontSize: 12, color: C.mutedFg)),
+                Text(label, style: TextStyle(fontSize: 12, color: C.mutedFg)),
                 Text(value ?? tx('স্টপেজ বা এলাকা বেছে নিন', 'Choose a stop or area'), style: TextStyle(fontSize: 16, fontWeight: value == null ? FontWeight.w400 : FontWeight.w600, color: value == null ? C.mutedFg : C.foreground)),
               ]),
             ),
@@ -284,21 +292,21 @@ class _StopPickerState extends State<_StopPicker> {
           child: ListView(children: [
             if (widget.allowLocation && q.isEmpty) ...[
               ListTile(
-                leading: locating ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.my_location, color: C.primary),
+                leading: locating ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2)) : Icon(Icons.my_location, color: C.primary),
                 title: Text(tx('আমার কাছের স্টপেজ', 'Stops near me')),
-                subtitle: locError != null ? Text(locError!, style: const TextStyle(color: C.destructive)) : null,
+                subtitle: locError != null ? Text(locError!, style: TextStyle(color: C.destructive)) : null,
                 onTap: locating ? null : _locate,
               ),
               if (nearMe != null)
                 for (final (s, d) in nearMe!)
-                  ListTile(contentPadding: const EdgeInsets.only(left: 56, right: 16), title: Text(s.name), trailing: Text(distance(d), style: const TextStyle(color: C.mutedFg)), onTap: () => Navigator.pop(context, s.id)),
+                  ListTile(contentPadding: const EdgeInsets.only(left: 56, right: 16), title: Text(s.name), trailing: Text(distance(d), style: TextStyle(color: C.mutedFg)), onTap: () => Navigator.pop(context, s.id)),
               const Divider(),
             ],
             for (final s in stops)
               ListTile(
                 title: Text(s.name),
                 subtitle: Text(I18n.isEn ? s.bnName : s.en, style: const TextStyle(fontSize: 12.5)),
-                trailing: Text('${bn(count[s.id] ?? 0)} ${tx('বাস', 'buses')}', style: const TextStyle(fontSize: 12, color: C.mutedFg)),
+                trailing: Text('${bn(count[s.id] ?? 0)} ${tx('বাস', 'buses')}', style: TextStyle(fontSize: 12, color: C.mutedFg)),
                 onTap: () => Navigator.pop(context, s.id),
               ),
             if (stops.isEmpty) Empty(tx('এই নামে কোনো স্টপেজ নেই', 'No stop with that name')),
@@ -320,7 +328,7 @@ class _JourneyCard extends StatelessWidget {
       ? const SizedBox.shrink()
       : Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(children: [const Icon(Icons.directions_walk, size: 16, color: C.mutedFg), const SizedBox(width: 6), Expanded(child: Text(where, style: const TextStyle(fontSize: 13, color: C.mutedFg)))]),
+          child: Row(children: [Icon(Icons.directions_walk, size: 16, color: C.mutedFg), const SizedBox(width: 6), Expanded(child: Text(where, style: TextStyle(fontSize: 13, color: C.mutedFg)))]),
         );
 
   @override
@@ -331,7 +339,7 @@ class _JourneyCard extends StatelessWidget {
           _walk(j.walkStartM, tx('${r.stop(j.legs.first.board).name} স্টপেজ পর্যন্ত ${distance(j.walkStartM)} হাঁটুন', 'Walk ${distance(j.walkStartM)} to ${r.stop(j.legs.first.board).name}')),
           for (var i = 0; i < j.legs.length; i++) ...[
             if (i > 0) _walk(j.walkTransferM, tx('বাস বদলান: ${r.stop(j.legs[i].board).name}${j.walkTransferM >= 30 ? ' (${distance(j.walkTransferM)} হেঁটে)' : ''}', 'Change at ${r.stop(j.legs[i].board).name}${j.walkTransferM >= 30 ? ' (walk ${distance(j.walkTransferM)})' : ''}')),
-            if (i > 0 && j.walkTransferM < 30) Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Row(children: [const Icon(Icons.sync_alt, size: 16, color: C.warn), const SizedBox(width: 6), Text(tx('${r.stop(j.legs[i].board).name}-এ বাস বদলান', 'Change at ${r.stop(j.legs[i].board).name}'), style: const TextStyle(fontSize: 13, color: C.warnFg))])),
+            if (i > 0 && j.walkTransferM < 30) Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Row(children: [Icon(Icons.sync_alt, size: 16, color: C.warn), const SizedBox(width: 6), Text(tx('${r.stop(j.legs[i].board).name}-এ বাস বদলান', 'Change at ${r.stop(j.legs[i].board).name}'), style: TextStyle(fontSize: 13, color: C.warnFg))])),
             _LegView(r: r, leg: j.legs[i]),
           ],
           _walk(j.walkEndM, tx('তারপর গন্তব্য পর্যন্ত ${distance(j.walkEndM)} হাঁটুন', 'Then walk ${distance(j.walkEndM)} to your destination')),
@@ -358,16 +366,16 @@ class _LegView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 36, height: 36, decoration: BoxDecoration(color: C.transportTint, borderRadius: BorderRadius.circular(10)), child: const Icon(Icons.directions_bus, color: C.transport, size: 20)),
+            Container(width: 36, height: 36, decoration: BoxDecoration(color: C.transportTint, borderRadius: BorderRadius.circular(10)), child: Icon(Icons.directions_bus, color: C.transport, size: 20)),
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(b.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-                Text(I18n.isEn ? b.bnName : b.en, style: const TextStyle(fontSize: 12.5, color: C.mutedFg)),
+                Text(I18n.isEn ? b.bnName : b.en, style: TextStyle(fontSize: 12.5, color: C.mutedFg)),
               ]),
             ),
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Text(taka(leg.fare), style: const TextStyle(fontFamily: display, fontSize: 22, fontWeight: FontWeight.w700, color: C.primary)),
+              Text(taka(leg.fare), style: TextStyle(fontFamily: display, fontSize: 22, fontWeight: FontWeight.w700, color: C.primary)),
               Pill(tx('আনুমানিক', 'Estimated'), bg: C.warnBg, fg: C.warnFg),
             ]),
           ]),
@@ -379,17 +387,17 @@ class _LegView extends StatelessWidget {
           ]),
           const SizedBox(height: 8),
           Row(children: [
-            const Icon(Icons.trip_origin, size: 14, color: C.primary),
+            Icon(Icons.trip_origin, size: 14, color: C.primary),
             const SizedBox(width: 6),
             Expanded(child: Text('${tx('উঠুন', 'Board')}: ${r.stop(leg.board).name}', style: const TextStyle(fontSize: 13.5))),
           ]),
           Row(children: [
-            const Icon(Icons.place, size: 14, color: C.destructive),
+            Icon(Icons.place, size: 14, color: C.destructive),
             const SizedBox(width: 6),
             Expanded(child: Text('${tx('নামুন', 'Get off')}: ${r.stop(leg.alight).name}', style: const TextStyle(fontSize: 13.5))),
           ]),
           const SizedBox(height: 4),
-          Text('${km(leg.km)}, ${bn(leg.stops.length - 1)} ${tx('টি স্টপেজ', 'stops')} · ${tx('স্টপেজ ও ম্যাপ দেখুন', 'see stops & map')} →', style: const TextStyle(fontSize: 12.5, color: C.primary)),
+          Text('${km(leg.km)}, ${bn(leg.stops.length - 1)} ${tx('টি স্টপেজ', 'stops')} · ${tx('স্টপেজ ও ম্যাপ দেখুন', 'see stops & map')} →', style: TextStyle(fontSize: 12.5, color: C.primary)),
         ]),
       ),
     );
@@ -402,7 +410,7 @@ class _FareRuleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [const Icon(Icons.calculate_outlined, color: C.primary), const SizedBox(width: 8), Text(tx('ভাড়া যেভাবে হিসাব হয়', 'How fares are worked out'), style: Theme.of(context).textTheme.titleMedium)]),
+          Row(children: [Icon(Icons.calculate_outlined, color: C.primary), const SizedBox(width: 8), Text(tx('ভাড়া যেভাবে হিসাব হয়', 'How fares are worked out'), style: Theme.of(context).textTheme.titleMedium)]),
           const SizedBox(height: 6),
           Text(
             tx('বিআরটিএর নিয়ম অনুযায়ী ঢাকার বাসে যাত্রীপ্রতি প্রতি কিলোমিটারে ৳${bn(r.data.perKm.toStringAsFixed(2))}, সর্বনিম্ন ৳${bn(r.data.minFare.round())}, নিকটতম টাকায় পূর্ণ করে। দূরত্ব হিসাব হয় বাসের স্টপেজগুলো ধরে, তাই ভাড়াটি আনুমানিক — কন্ডাক্টর বিআরটিএর চার্ট দেখাতে বাধ্য।',
@@ -479,7 +487,7 @@ class _BusDetailPageState extends State<BusDetailPage> {
                       child: FlutterMap(
                         options: MapOptions(initialCameraFit: CameraFit.bounds(bounds: LatLngBounds.fromPoints(seg.length > 1 ? seg : pts), padding: const EdgeInsets.all(28))),
                         children: [
-                          TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'com.shakibmehrab.patheek'),
+                          const AppTiles(),
                           PolylineLayer(polylines: [
                             Polyline(points: pts, strokeWidth: 4, color: C.transport.withValues(alpha: 0.35)),
                             if (seg.length > 1) Polyline(points: seg, strokeWidth: 5, color: C.transport),
@@ -501,10 +509,10 @@ class _BusDetailPageState extends State<BusDetailPage> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(tx('রেখাগুলো স্টপেজগুলোকে ক্রমানুসারে জোড়ে; রাস্তার প্রতিটি বাঁক হুবহু মেনে চলে না।', 'Lines join the stops in order; they don\'t follow every bend of the road.'), style: const TextStyle(fontSize: 11.5, color: C.mutedFg)),
+                  Text(tx('রেখাগুলো স্টপেজগুলোকে ক্রমানুসারে জোড়ে; রাস্তার প্রতিটি বাঁক হুবহু মেনে চলে না।', 'Lines join the stops in order; they don\'t follow every bend of the road.'), style: TextStyle(fontSize: 11.5, color: C.mutedFg)),
                   SectionTitle(tx('স্টপেজ ও ভাড়া', 'Stops & fares')),
                   Text(board == null ? tx('যে স্টপেজ থেকে উঠবেন সেটায় চাপ দিন — প্রতিটি স্টপেজ পর্যন্ত ভাড়া দেখাবে।', 'Tap the stop where you get on — fares to every stop will appear.') : tx('${r.stop(board!).name} থেকে ভাড়া (আনুমানিক)', 'Fares from ${r.stop(board!).name} (estimated)'),
-                      style: const TextStyle(fontSize: 13, color: C.mutedFg)),
+                      style: TextStyle(fontSize: 13, color: C.mutedFg)),
                   const SizedBox(height: 6),
                   for (var i = 0; i < stops.length; i++)
                     _StopRow(
@@ -518,6 +526,7 @@ class _BusDetailPageState extends State<BusDetailPage> {
                       onTap: () => setState(() => board = stops[i]),
                     ),
                   SourcesFooter(r.data.sources, checkedAt: r.data.checkedAt),
+                  TrustFooter(itemKey: itemKeyOf('local-bus', b.id), itemType: 'local-bus', itemName: b.name),
                 ]),
               ),
             ]);
@@ -548,8 +557,8 @@ class _StopRow extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 9), child: Text(name, style: TextStyle(fontWeight: isBoard || highlight ? FontWeight.w600 : FontWeight.w400)))),
-            if (kmText != null) Text(kmText!, style: const TextStyle(fontSize: 12, color: C.mutedFg)),
-            if (fare != null) SizedBox(width: 56, child: Text(taka(fare!), textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w600, color: C.primary))),
+            if (kmText != null) Text(kmText!, style: TextStyle(fontSize: 12, color: C.mutedFg)),
+            if (fare != null) SizedBox(width: 56, child: Text(taka(fare!), textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w600, color: C.primary))),
           ]),
         ),
       );
@@ -584,7 +593,7 @@ class _AllBusesPageState extends State<AllBusesPage> {
                       onTap: () => context.push('/local-bus/bus/${b.id}'),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Row(children: [Expanded(child: Text(b.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15.5))), Pill(b.typeName)]),
-                        Text('${r.stop(b.stops.first).name} ⇄ ${r.stop(b.stops.last).name} · ${km(r.busKm(b))}', style: const TextStyle(fontSize: 13, color: C.mutedFg)),
+                        Text('${r.stop(b.stops.first).name} ⇄ ${r.stop(b.stops.last).name} · ${km(r.busKm(b))}', style: TextStyle(fontSize: 13, color: C.mutedFg)),
                         const SizedBox(height: 4),
                         Text(b.stops.map((s) => r.stop(s).name).join(' → '), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5)),
                       ]),
